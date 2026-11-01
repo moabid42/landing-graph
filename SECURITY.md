@@ -34,6 +34,17 @@ Mermaid currently requests `0.16.x`, which is covered by
 [GHSA-238p-pmpm-9mq7](https://github.com/advisories/GHSA-238p-pmpm-9mq7).
 Remove the override once Mermaid requests a patched version itself.
 
+The lint toolchain also uses a temporary
+[minimatch compatibility adapter](packages/minimatch-compat/README.md), backed by
+minimatch 11.0.3 or newer. The published range for
+[GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249) includes
+minimatch 3.1.5, although that version lacks the preprocessing methods described
+in the advisory. An
+[upstream correction](https://github.com/github/advisory-database/pull/10807) is
+pending. Keep the adapter until npm's advisory data excludes 3.1.5 or the lint
+dependencies support a patched version directly; this preserves the full audit
+without an exception. The adapter's README lists the removal steps.
+
 Keeping it that way cost one architectural decision. Lighthouse is not a
 dependency of this repo. `@lhci/cli` pulls in Lighthouse and puppeteer — 276
 packages — and one of them, `extract-zip`, has an advisory with **no
