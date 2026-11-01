@@ -89,7 +89,7 @@ matter — the graph sorts by date and assigns branch lanes automatically.
 - highlight: true
 - org: Mingabyte · Munich, remote
 - start: 2025-12
-- end: now
+- end: 2026-09
 - topics: rust, threat modeling, TISAX
 - time: part-time
 - link: https://mingabyte.de/en/
