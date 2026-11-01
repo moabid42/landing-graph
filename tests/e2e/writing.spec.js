@@ -209,6 +209,11 @@ test.describe('the writing section', () => {
   test('loads the reader on demand and builds the chapter menu after it arrives', async ({
     page,
   }) => {
+    let postPageRequested = false
+    page.on('request', (request) => {
+      if (/\/assets\/PostPage-[^/]+\.js$/.test(request.url()))
+        postPageRequested = true
+    })
     let requested = false
     let release
     const held = new Promise((resolve) => (release = resolve))
@@ -221,8 +226,10 @@ test.describe('the writing section', () => {
     try {
       await page.reload()
       await page.waitForLoadState('networkidle')
+      expect(postPageRequested).toBe(false)
       expect(requested).toBe(false)
       await page.locator(POST_LINK).first().click()
+      await expect.poll(() => postPageRequested).toBe(true)
       await expect.poll(() => requested).toBe(true)
       await expect(page.locator('.post-heading h1')).toBeVisible()
       await expect(page.locator('.post-status.loading')).toBeVisible()

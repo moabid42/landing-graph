@@ -81,6 +81,7 @@ test.describe('accessibility', () => {
   }) => {
     await page.goto(url())
     await page.locator(POST_LINK).first().click()
+    await expect(page.locator('.post-heading h1')).toBeVisible()
 
     const contrast = async (root) => {
       const { violations } = await scan(page)
@@ -166,6 +167,7 @@ test.describe('accessibility', () => {
   test('a post never skips a heading level', async ({ page }) => {
     await page.goto(url())
     await page.locator(POST_LINK).first().click()
+    await expect(page.locator('.post-heading h1')).toBeVisible()
     await expect(page.locator('.post-status')).toHaveCount(0)
 
     const levels = await page

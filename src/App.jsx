@@ -1,11 +1,17 @@
-import { Fragment, useEffect, useLayoutEffect, useState } from 'react'
+import {
+  Fragment,
+  lazy,
+  Suspense,
+  useEffect,
+  useLayoutEffect,
+  useState,
+} from 'react'
 import Timeline from './timeline/index.jsx'
 import SectionNav from './SectionNav.jsx'
 import Writing from './Writing.jsx'
 import { Pinned, Research, Contact } from './ProfileSections.jsx'
 import SectionPage from './SectionPage.jsx'
 import { POSTS } from './blog/index.js'
-import PostPage from './blog/PostPage.jsx'
 import ErrorBoundary from './ErrorBoundary.jsx'
 import { applyMeta } from './seo/apply.js'
 import { homePath, pagePath } from './paths.js'
@@ -23,6 +29,9 @@ import {
 } from './icons.jsx'
 
 const { identity, links, footer, note } = config
+
+// Article navigation and reading controls are only needed on a post route.
+const PostPage = lazy(() => import('./blog/PostPage.jsx'))
 
 // Look a remote up by name. A name that is not in site.config.js returns
 // null, and whatever renders it hides itself — deleting a link is enough.
@@ -177,7 +186,15 @@ export default function App() {
 
       <main id="top" tabIndex={-1}>
         {post ? (
-          <PostPage key={post.slug} post={post} />
+          <Suspense
+            fallback={
+              <p className="post-page" role="status">
+                Loading article…
+              </p>
+            }
+          >
+            <PostPage key={post.slug} post={post} />
+          </Suspense>
         ) : page ? (
           <SectionPage key={page} page={page} />
         ) : (
