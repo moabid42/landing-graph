@@ -188,7 +188,7 @@ test.describe('the writing section', () => {
 
     await page.goto(postPath(slug))
     await expect(page.locator('h1')).not.toHaveCount(0)
-    // the timeline belongs to the README view, not to a post
+    // The full graph belongs to the Timeline page, not to a post.
     await expect(page.locator('.tl-wrap')).toHaveCount(0)
   })
 
@@ -196,7 +196,7 @@ test.describe('the writing section', () => {
     await page.locator(POST_LINK).first().click()
     await expect(page.locator('.tl-wrap')).toHaveCount(0)
     await page.goBack()
-    await expect(page.locator('.tl-wrap')).toHaveCount(1)
+    await expect(page.locator('.profile-highlights')).toHaveCount(1)
   })
 
   test('falls back to the README for a slug that does not exist', async ({

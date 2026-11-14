@@ -6,13 +6,12 @@ import {
   useLayoutEffect,
   useState,
 } from 'react'
-import Timeline from './timeline/index.jsx'
+import ProfileHighlights from './ProfileHighlights.jsx'
 import SectionNav from './SectionNav.jsx'
 import Writing from './Writing.jsx'
 import { Pinned, Research, Contact } from './ProfileSections.jsx'
 import SectionPage from './SectionPage.jsx'
 import { POSTS } from './blog/index.js'
-import ErrorBoundary from './ErrorBoundary.jsx'
 import { applyMeta } from './seo/apply.js'
 import { homePath, pagePath } from './paths.js'
 import { link, useRoute } from './router.js'
@@ -22,7 +21,8 @@ import {
   IconFork,
   IconLinkedIn,
   IconBook,
-  IconPencil,
+  IconRepo,
+  IconMail,
   IconInfo,
   IconSun,
   IconMoon,
@@ -198,7 +198,7 @@ export default function App() {
         ) : page ? (
           <SectionPage key={page} page={page} />
         ) : (
-          <>
+          <div className="home-page">
             {/* ---------- README hero ---------- */}
             <section className="hero" aria-label="Intro">
               <div className="readme">
@@ -207,11 +207,11 @@ export default function App() {
                   <span>README.md</span>
                 </div>
                 <div className="readme-body">
+                  {identity.jobTitle && (
+                    <p className="hero-role">{identity.jobTitle}</p>
+                  )}
                   <h1>{identity.name}</h1>
                   <p className="hero-sub">{identity.tagline}</p>
-                  {identity.blurb && (
-                    <blockquote>{ticks(identity.blurb)}</blockquote>
-                  )}
                   {identity.status && (
                     <p className="hero-status">
                       <span className="status">
@@ -226,12 +226,15 @@ export default function App() {
                   <div className="hero-cta">
                     <a
                       className="gh-btn primary"
-                      {...link(pagePath('writing'))}
+                      {...link(pagePath('timeline'))}
                     >
-                      <IconPencil width={14} height={14} /> Read my writing
+                      <IconBranch width={14} height={14} /> View experience
                     </a>
-                    <a className="gh-btn" {...link(pagePath('timeline'))}>
-                      <IconBranch width={14} height={14} /> Follow the graph
+                    <a className="gh-btn" href="#work">
+                      <IconRepo width={14} height={14} /> Explore projects
+                    </a>
+                    <a className="gh-btn" href={`mailto:${identity.email}`}>
+                      <IconMail width={14} height={14} /> Email me
                     </a>
                   </div>
                   {NOTE_URL && (
@@ -254,14 +257,9 @@ export default function App() {
               </div>
             </section>
 
-            <Pinned />
+            <ProfileHighlights />
 
-            {/* ---------- timeline ---------- */}
-            <section id="timeline" aria-label="Timeline">
-              <ErrorBoundary label="The timeline">
-                <Timeline />
-              </ErrorBoundary>
-            </section>
+            <Pinned />
 
             {/* ---------- writing ---------- */}
             <Writing mediumUrl={MEDIUM_URL} />
@@ -269,7 +267,7 @@ export default function App() {
             <Research />
 
             <Contact />
-          </>
+          </div>
         )}
       </main>
 

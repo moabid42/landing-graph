@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { url } from './site.js'
+import { pagePath } from '../../src/paths.js'
 
 // The boundary is only reachable by making something throw during render, so
 // these tests break the page on purpose and check that the damage is
@@ -29,7 +30,7 @@ test.describe('the error boundary', () => {
     await failTimeline(page, 'boom: synthetic timeline failure')
     page.on('console', () => {}) // the boundary logs, which is expected
 
-    await page.goto(url())
+    await page.goto(url(pagePath('timeline')))
 
     const boundary = page.locator('#timeline .err-boundary')
     await expect(boundary).toHaveCount(1)
@@ -39,14 +40,14 @@ test.describe('the error boundary', () => {
 
     // everything outside the timeline still rendered
     await expect(page.locator('.gh-header')).toBeVisible()
-    await expect(page.locator('#contact table')).toBeVisible()
+    await expect(page.locator('h1')).toHaveText('Timeline')
     await expect(page.locator('footer')).toBeVisible()
   })
 
   test('announces itself to assistive tech', async ({ page }) => {
     await failTimeline(page, 'boom')
     page.on('console', () => {})
-    await page.goto(url())
+    await page.goto(url(pagePath('timeline')))
     await expect(page.locator('#timeline .err-boundary')).toHaveAttribute(
       'role',
       'alert'

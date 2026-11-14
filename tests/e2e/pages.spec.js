@@ -121,8 +121,9 @@ test('landing page contains highlights with working links to the complete collec
     pinnedResearch.map((paper) => paper.title)
   )
   await expect(page.locator('.tl-views')).toHaveCount(0)
-  await expect(page.locator('.tl-view-note')).toContainText('Highlights')
-  const highlightCount = await page.locator('.tl-entry').count()
+  await expect(page.locator('.profile-highlights > li')).toHaveCount(4)
+  await expect(page.locator('#timeline-graph')).toHaveCount(0)
+  const highlightCount = await page.locator('.profile-highlights > li').count()
   await page
     .getByRole('link', { name: 'View full timeline', exact: true })
     .click()

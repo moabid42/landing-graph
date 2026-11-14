@@ -200,10 +200,16 @@ Existing free-text descriptions continue to work.
 | `description`            | paragraph text or an indented block of paragraphs and bullets.   |
 | `highlight`              | `true` includes the entry in the default Highlights view.        |
 
-The landing page shows **Highlights**. The dedicated `/timeline/` page opens
-on **Everything**, with every entry and milestone, and can switch back to
-highlights. Add `- highlight: true` to an entry or a tag in `content/tags.md`
-to feature it. Each view lays out its own graph and updates the track counts.
+The landing page opens with your introduction, followed by four profile
+highlights in a GitHub-style issue list, selected projects, writing, research
+and contact. Edit `identity.highlights` in `site.config.js` to change the four
+titles and descriptions. The hero's experience link opens the full career
+timeline.
+
+The dedicated `/timeline/` page opens on **Everything**, with every entry and
+milestone, and can switch back to **Highlights**. Add `- highlight: true` to
+an entry or a tag in `content/tags.md` to feature it. Each view lays out its
+own graph and updates the track counts.
 
 The navigation opens dedicated pages for projects (`/work/`), the full
 timeline (`/timeline/`), writing (`/writing/`), research (`/research/`),

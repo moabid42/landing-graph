@@ -107,6 +107,43 @@ test.describe('the README page', () => {
   test('renders the hero from the config', async ({ page }) => {
     await expect(page.locator('h1').first()).toHaveText(identity.name)
     await expect(page.locator('.hero-sub')).toHaveText(identity.tagline)
+    await expect(page.locator('.hero-role')).toHaveText(identity.jobTitle)
+  })
+
+  test('introduces four profile highlights before projects, writing and research', async ({
+    page,
+  }) => {
+    expect(
+      await page
+        .locator('.home-page > section')
+        .evaluateAll((sections) =>
+          sections.map((section) => section.getAttribute('aria-label'))
+        )
+    ).toEqual([
+      'Intro',
+      'Profile highlights',
+      'Projects',
+      'Writing',
+      'Research',
+      'Contact',
+    ])
+    await expect(page.locator('.profile-highlights > li')).toHaveCount(4)
+    await expect(page.locator('.profile-highlights h3')).toHaveText(
+      identity.highlights.map(({ title }) => title)
+    )
+    await expect(page.locator('.profile-highlights p')).toHaveText(
+      identity.highlights.map(({ text }) => text)
+    )
+    await expect(page.locator('#timeline-graph')).toHaveCount(0)
+
+    await expect(
+      page.locator('.hero-cta').getByRole('link', { name: 'Email me' })
+    ).toHaveAttribute('href', `mailto:${identity.email}`)
+    await page
+      .getByRole('link', { name: 'View experience', exact: true })
+      .click()
+    await expect(page).toHaveURL(url(pagePath('timeline')))
+    await expect(page.locator('h1')).toHaveText('Timeline')
   })
 
   test('shows the status row only when a status is set', async ({ page }) => {

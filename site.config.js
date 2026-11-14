@@ -22,12 +22,32 @@ export default {
     tagline:
       "I'm a software security engineer who designs systems where security, performance and weird edge cases collide. I build secure infrastructure, research how systems fail, and occasionally turn those failures into tools, papers and talks.",
 
-    // What you do, in the words a recruiter would search for. Search engines
-    // and AI assistants read it as your job title; it is not shown on the page.
+    // What you do, in the words a recruiter would search for. Shown above
+    // your name on the homepage and included in the structured metadata.
     jobTitle: 'Software Security Engineer',
 
-    // The pull quote under the tagline. Explains the graph to a first-time
-    // reader; rewrite it in your own voice or set it to null to hide it.
+    // Issue-style titles and compact detail lines below the introduction.
+    highlights: [
+      {
+        title: 'Designed, built, broke, fixed and secured production systems',
+        text: 'Backend, Infra, AI security · Blue, purple and red team flavors',
+      },
+      {
+        title: 'Founded and led L3AK into a top-10 CTF team worldwide',
+        text: '100+ researchers · 20 countries · CTFtime top 10 · 20k event participants',
+      },
+      {
+        title: 'Researched cryptography, security and AI',
+        text: 'RCPRNG · Hook Oriented Programming · Attack-path planning',
+      },
+      {
+        title: 'Integrated and secured 150,000+ point-of-sale systems',
+        text: 'Schwarz Digits · Retail infrastructure · Zero downtime',
+      },
+    ],
+
+    // Personal copy retained with your identity. The homepage keeps the
+    // introduction focused on your role, experience and ways to get in touch.
     blurb:
       "I've always had a habit of asking too many 'why' questions, and somehow curiosity has taken me further than any plan I've ever made.",
 

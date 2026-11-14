@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { POST_LINK, url } from './site.js'
+import { pagePath } from '../../src/paths.js'
 import AxeBuilder from '@axe-core/playwright'
 
 // axe catches the machine-checkable half of accessibility: contrast, names,
@@ -45,7 +46,7 @@ const report = (violations) =>
 test.describe('accessibility', () => {
   test('the README page has no violations', async ({ page }) => {
     await page.goto(url())
-    await page.locator('.tl-card').first().waitFor()
+    await page.locator('.profile-highlights li').first().waitFor()
     await settled(page)
     const { violations } = await scan(page).analyze()
     expect(report(violations)).toBe('')
@@ -54,7 +55,7 @@ test.describe('accessibility', () => {
   test('the README page has no violations in light mode', async ({ page }) => {
     await page.goto(url())
     await page.locator('.gh-header button.gh-btn').click()
-    await page.locator('.tl-card').first().waitFor()
+    await page.locator('.profile-highlights li').first().waitFor()
     await settled(page)
     const { violations } = await scan(page).analyze()
     expect(report(violations)).toBe('')
@@ -100,7 +101,7 @@ test.describe('accessibility', () => {
   })
 
   test('a filtered timeline has no violations', async ({ page }) => {
-    await page.goto(url())
+    await page.goto(url(pagePath('timeline')))
     await page.locator('.tl-legend .tl-filter').first().click()
     await settled(page)
     const { violations } = await scan(page).analyze()
@@ -127,7 +128,7 @@ test.describe('accessibility', () => {
     const controls = [
       '.gh-header button.gh-btn',
       '.section-link',
-      '.tl-legend .tl-filter',
+      '.hero-cta a',
     ]
 
     for (const selector of controls) {
@@ -155,7 +156,7 @@ test.describe('accessibility', () => {
   })
 
   test('the timeline filters expose their pressed state', async ({ page }) => {
-    await page.goto(url())
+    await page.goto(url(pagePath('timeline')))
     const button = page.locator('.tl-legend .tl-filter').first()
     await expect(button).toHaveAttribute('aria-pressed', 'false')
     await button.click()

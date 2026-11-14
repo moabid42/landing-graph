@@ -9,12 +9,12 @@ import { RESEARCH } from './research.js'
 import { POSTS } from './blog/index.js'
 import { IconBook } from './icons.jsx'
 import { Pinned, Research, Contact } from './ProfileSections.jsx'
-import Timeline from './timeline/index.jsx'
 import Writing from './Writing.jsx'
 import ErrorBoundary from './ErrorBoundary.jsx'
 
 // Keep the personal document out of the landing page's first download.
 const Soul = lazy(() => import('./Soul.jsx'))
+const Timeline = lazy(() => import('./timeline/index.jsx'))
 
 const facts = {
   work: [`${PROJECTS.length} projects`, 'public & internal'],
@@ -72,7 +72,15 @@ export default function SectionPage({ page }) {
       {page === 'timeline' && (
         <section id="timeline" aria-label="Timeline">
           <ErrorBoundary label="The timeline">
-            <Timeline full />
+            <Suspense
+              fallback={
+                <p className="post-status" role="status">
+                  Loading timeline…
+                </p>
+              }
+            >
+              <Timeline full />
+            </Suspense>
           </ErrorBoundary>
         </section>
       )}

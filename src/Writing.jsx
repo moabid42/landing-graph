@@ -38,7 +38,7 @@ export default function Writing({ mediumUrl, full = false }) {
       <div className="sec-head">
         <h2 id="all-writing">
           <IconPencil width={16} height={16} />{' '}
-          {full ? 'All writing' : 'Writing'}
+          {full ? 'All writing' : 'Selected writing'}
         </h2>
         {full ? (
           <div className="section-links">

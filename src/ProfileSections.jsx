@@ -82,7 +82,8 @@ export function Pinned({ full = false }) {
         <>
           <div className="sec-head">
             <h2>
-              <IconRepo width={16} height={16} /> Pinned
+              <IconRepo width={16} height={16} />{' '}
+              {full ? 'Pinned' : 'Selected projects'}
             </h2>
             {!full && <SectionLink page="work">View all projects</SectionLink>}
             {full && (
@@ -216,7 +217,8 @@ export function Research({ full = false }) {
       {full && <ContentWarnings problems={RESEARCH_PROBLEMS} />}
       <div className="sec-head">
         <h2>
-          <IconFlask width={16} height={16} /> Research
+          <IconFlask width={16} height={16} />{' '}
+          {full ? 'Research' : 'Selected research'}
         </h2>
         {!full && <SectionLink page="research">View all research</SectionLink>}
         {full && RESEARCHGATE_URL && (

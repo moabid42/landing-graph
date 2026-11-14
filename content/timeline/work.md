@@ -80,7 +80,7 @@ matter — the graph sorts by date and assigns branch lanes automatically.
 - link: https://schwarz-digits.de/en
 
 - description:
-  - Owned and Designed a dynamic zero-trust orchestration platform across STACKIT and GCP, via Kata microVMs and Cilium eBPF host rounting over WG transit mesh.
+  - Owned and designed a dynamic zero-trust orchestration platform across STACKIT and GCP, via Kata microVMs and Cilium eBPF host routing over WG transit mesh.
   - Owned and designed a GCP IAM red-teaming harness with a deterministic propose-then-verify architecture.
   - Conducted security reviews and code assessments across STACKIT’s global cloud infrastructure and applications serving millions of users.
   - Engineered EDR evasion techniques by reverse-engineering Windows kernel telemetry and building custom payload delivery tooling in C and assembly.

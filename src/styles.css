@@ -231,6 +231,40 @@ section {
 }
 .hero-cta { display: flex; gap: 10px; flex-wrap: wrap; }
 
+/* The homepage introduces professional fit before deeper collections. */
+.home-page > section:not(.hero) { --section-pad: 48px; }
+.hero-role { color: var(--link); font: 13px/1.5 var(--mono); margin-bottom: 10px; }
+.home-page .hero-sub { color: var(--fg); max-width: 56em; }
+.home-page .hero-cta .gh-btn { min-height: 44px; }
+.home-page .sec-head { flex-wrap: wrap; margin-bottom: 24px; }
+.home-page .pin-desc, .home-page .post-summary { font-size: 15px; line-height: 1.7; }
+.home-page .post-title { font-size: 17px; }
+.profile-overview-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 8px 20px; margin-bottom: 20px;
+}
+.profile-overview-head h2 { color: var(--muted); font-size: 18px; font-weight: 600; line-height: 1.5; }
+.profile-overview-head .section-link { font: 14px/1.5 var(--sans); }
+.profile-highlights {
+  list-style: none; margin: 0; padding: 0; overflow: hidden;
+  border: 1px solid var(--border); border-radius: 14px;
+  background: color-mix(in srgb, var(--bg) 70%, var(--bg-subtle));
+}
+.profile-highlights > li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 16px; padding: 22px 24px; overflow-wrap: anywhere; }
+.profile-highlights > li + li { border-top: 1px solid var(--border); }
+.profile-issue-icon { color: #3fb950; margin-top: 3px; }
+html[data-theme='light'] .profile-issue-icon { color: var(--c-open); }
+.profile-highlights h3 { font-size: 19px; font-weight: 600; line-height: 1.45; letter-spacing: -0.01em; }
+.profile-highlights p { margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.65; }
+
+@media (max-width: 699px) {
+  .home-page > section:not(.hero) { --section-pad: 36px; }
+  .home-page .sec-head { gap: 8px 16px; }
+  .profile-highlights > li { gap: 12px; padding: 18px 16px; }
+  .profile-highlights h3 { font-size: 16px; }
+  .profile-issue-icon { margin-top: 1px; }
+}
+
 /* ===================== section heads ===================== */
 .sec-head {
   display: flex; justify-content: space-between; align-items: baseline; gap: 16px;

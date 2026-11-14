@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { url } from './site.js'
 import config from '../../site.config.js'
+import { pagePath } from '../../src/paths.js'
 
 const toggle = (page) => page.locator('.gh-header button.gh-btn')
 const themeAttr = (page) =>
@@ -36,6 +37,8 @@ test.describe('the theme toggle', () => {
   })
 
   test('swaps in the light palette from the config', async ({ page }) => {
+    await page.goto(url(pagePath('timeline')))
+    await page.locator('.tl-card').first().waitFor()
     const track = config.tracks.find((t) => t.colorLight)
     test.skip(!track, 'no track declares a light colour')
 
@@ -45,6 +48,8 @@ test.describe('the theme toggle', () => {
   })
 
   test('repaints the branch lines when the theme flips', async ({ page }) => {
+    await page.goto(url(pagePath('timeline')))
+    await page.locator('.tl-card').first().waitFor()
     const stroke = () =>
       page
         .locator('svg.branches path.branch')
