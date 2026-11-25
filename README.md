@@ -215,6 +215,8 @@ The navigation opens dedicated pages for projects (`/work/`), the full
 timeline (`/timeline/`), writing (`/writing/`), research (`/research/`),
 contact (`/more/`) and your personal philosophy (`/soul/`).
 The landing page previews selected collections and links to their full pages.
+Set `featured: false` in a blog post's frontmatter to keep it out of the
+landing page's Selected writing preview while retaining it in the full archive.
 Contact includes the spoken languages configured in `site.config.js`. Writing
 is grouped by year; writing, research and projects can be searched and
 filtered by topic. The Projects page shows ten entries per page; its search,

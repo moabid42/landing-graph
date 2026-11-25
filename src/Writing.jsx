@@ -22,7 +22,7 @@ export default function Writing({ mediumUrl, full = false }) {
   const filters = useArchiveFilters('writing', full, WRITING_FACETS)
   const posts = full
     ? sortContent(filterContent(POSTS, filters), filters.sort)
-    : POSTS.slice(0, 3)
+    : POSTS.filter((post) => post.featured).slice(0, 3)
   const groups = []
   for (const post of posts) {
     const year =

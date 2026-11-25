@@ -11,6 +11,7 @@
 //   summary: one line for search results and share cards
 //   updated: YYYY-MM-DD    (optional — the last real edit, for search engines)
 //   draft: true            (optional — keeps the post off the site)
+//   featured: false        (optional — hides it from the landing preview)
 //   ---
 //
 //   Markdown body… (```mermaid fences render as live diagrams)
@@ -64,6 +65,7 @@ export function parsePost(path, raw) {
     summary: meta.summary || '',
     readingMinutes: readingMinutes(body),
     draft: (meta.draft || '').toLowerCase() === 'true',
+    featured: (meta.featured || '').toLowerCase() !== 'false',
     domains: parseTags(meta.domains),
     languages: parseTags(meta.languages),
     topics: parseTags(meta.topics),

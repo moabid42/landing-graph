@@ -212,6 +212,9 @@ export default function App() {
                   )}
                   <h1>{identity.name}</h1>
                   <p className="hero-sub">{identity.tagline}</p>
+                  {identity.blurb && (
+                    <blockquote>{ticks(identity.blurb)}</blockquote>
+                  )}
                   {identity.status && (
                     <p className="hero-status">
                       <span className="status">

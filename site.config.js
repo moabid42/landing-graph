@@ -29,7 +29,7 @@ export default {
     // Issue-style titles and compact detail lines below the introduction.
     highlights: [
       {
-        title: 'Designed, built, broke, fixed and secured production systems',
+        title: 'Designed, built, broke, fixed and secured global Schwarz Group Infra',
         text: 'Backend, Infra, AI security · Blue, purple and red team flavors',
       },
       {
@@ -37,7 +37,7 @@ export default {
         text: '100+ researchers · 20 countries · CTFtime top 10 · 20k event participants',
       },
       {
-        title: 'Researched cryptography, security and AI',
+        title: 'Contributed various research in cryptography, security and AI',
         text: 'RCPRNG · Hook Oriented Programming · Attack-path planning',
       },
       {
@@ -46,8 +46,8 @@ export default {
       },
     ],
 
-    // Personal copy retained with your identity. The homepage keeps the
-    // introduction focused on your role, experience and ways to get in touch.
+    // The personal pull quote beneath the homepage introduction.
+    // Set it to null to hide it.
     blurb:
       "I've always had a habit of asking too many 'why' questions, and somehow curiosity has taken me further than any plan I've ever made.",
 
@@ -55,7 +55,7 @@ export default {
     status: 'now · engineer @ Schwarz Digits',
     location: 'Heilbronn, DE',
 
-    email: 'moabid42@proton.me',
+    email: 'mouad@moabid.me',
 
     // The repo this site is built from — the header's Fork button. Set it to
     // null to hide the button.
@@ -78,7 +78,7 @@ export default {
   // header crumb and "linkedin" is the LinkedIn button. Add, remove or reorder
   // freely — a missing name just hides whatever renders it.
   links: [
-    { name: 'origin', url: 'mailto:moabid42@proton.me', kind: 'email' },
+    { name: 'origin', url: 'mailto:mouad@moabid.me', kind: 'email' },
     { name: 'github', url: 'https://github.com/moabid42', kind: 'fetch' },
     { name: 'linkedin', url: 'https://linkedin.com/in/moabid42', kind: 'fetch' },
     { name: 'medium', url: 'https://medium.com/@m0ab1d42', kind: 'fetch' },

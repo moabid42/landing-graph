@@ -4,18 +4,19 @@ import { pagePath } from '../../src/paths.js'
 import { readPosts } from '../../plugins/posts.js'
 
 const published = readPosts('content/blog')
+const featured = published.filter((post) => post.featured)
 
 test.describe('the writing section', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto(url())
   })
 
-  test('shows only the three latest posts as compact log entries', async ({
+  test('shows only the three latest featured posts as compact log entries', async ({
     page,
   }) => {
     const posts = page.locator(POST_LINK)
-    await expect(posts).toHaveCount(Math.min(3, published.length))
-    for (const [i, post] of published.slice(0, 3).entries()) {
+    await expect(posts).toHaveCount(Math.min(3, featured.length))
+    for (const [i, post] of featured.slice(0, 3).entries()) {
       await expect(posts.nth(i)).toHaveAttribute('href', postPath(post.slug))
       const row = page.locator('.post-row').nth(i)
       await expect(row.locator('.post-sha')).toHaveText(/^[a-f0-9]{7}$/)
@@ -24,6 +25,11 @@ test.describe('the writing section', () => {
       if (post.summary) {
         await expect(row.locator('.post-summary')).toHaveText(post.summary)
       }
+    }
+    for (const post of published.filter((post) => !post.featured)) {
+      await expect(
+        page.locator(`.post-title[href="${postPath(post.slug)}"]`)
+      ).toHaveCount(0)
     }
     await expect(page.locator('.pager')).toHaveCount(0)
   })
@@ -36,6 +42,11 @@ test.describe('the writing section', () => {
       .click()
     await expect(page).toHaveURL(url(pagePath('writing')))
     await expect(page.locator(POST_LINK)).toHaveCount(published.length)
+    for (const post of published.filter((post) => !post.featured)) {
+      await expect(
+        page.getByRole('link', { name: post.title, exact: true })
+      ).toBeVisible()
+    }
     await expect(page.locator('.archive-count')).toHaveText(
       `Showing 1–${published.length} of ${published.length}`
     )
@@ -43,7 +54,7 @@ test.describe('the writing section', () => {
     await expect(page.locator(POST_LINK)).toHaveCount(published.length)
     await page.goBack()
     await expect(page.locator(POST_LINK)).toHaveCount(
-      Math.min(3, published.length)
+      Math.min(3, featured.length)
     )
     await page.goForward()
     await expect(page.locator(POST_LINK)).toHaveCount(published.length)
@@ -52,7 +63,7 @@ test.describe('the writing section', () => {
       .getByRole('link', { name: '← README' })
       .click()
     await expect(page.locator(POST_LINK)).toHaveCount(
-      Math.min(3, published.length)
+      Math.min(3, featured.length)
     )
   })
 

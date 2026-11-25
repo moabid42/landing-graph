@@ -69,6 +69,17 @@ describe('parsePost', () => {
     expect(parsePost('x/a.md', withFm('title: T')).draft).toBe(false)
   })
 
+  it('features posts by default and allows published posts to opt out', () => {
+    expect(postMeta('x/a.md', withFm('title: T')).featured).toBe(true)
+    for (const value of ['false', 'FALSE']) {
+      expect(postMeta('x/a.md', withFm(`featured: ${value}`))).toMatchObject({
+        featured: false,
+        draft: false,
+      })
+    }
+    expect(postMeta('x/a.md', withFm('featured: true')).featured).toBe(true)
+  })
+
   it('ignores empty topics and stray separators', () => {
     expect(parsePost('x/a.md', withFm('topics: a, , b,')).topics).toEqual([
       'a',
