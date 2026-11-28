@@ -22,7 +22,6 @@ import {
   IconLinkedIn,
   IconBook,
   IconRepo,
-  IconMail,
   IconInfo,
   IconSun,
   IconMoon,
@@ -166,7 +165,7 @@ export default function App() {
             </button>
             {LINKEDIN_URL && (
               <a
-                className="gh-btn primary header-connect"
+                className="gh-btn header-connect"
                 href={LINKEDIN_URL}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -203,18 +202,9 @@ export default function App() {
             <section className="hero" aria-label="Intro">
               <div className="readme">
                 <div className="readme-head">
-                  <IconBook width={14} height={14} />
-                  <span>README.md</span>
-                </div>
-                <div className="readme-body">
-                  {identity.jobTitle && (
-                    <p className="hero-role">{identity.jobTitle}</p>
-                  )}
-                  <h1>{identity.name}</h1>
-                  <p className="hero-sub">{identity.tagline}</p>
-                  {identity.blurb && (
-                    <blockquote>{ticks(identity.blurb)}</blockquote>
-                  )}
+                  <span className="hero-file">
+                    <IconBook width={14} height={14} /> README.md
+                  </span>
                   {identity.status && (
                     <p className="hero-status">
                       <span className="status">
@@ -226,18 +216,30 @@ export default function App() {
                       )}
                     </p>
                   )}
+                </div>
+                <div className="readme-body">
+                  <div className="hero-heading">
+                    <h1>{identity.name}</h1>
+                    {identity.jobTitle && (
+                      <p className="hero-role">{identity.jobTitle}</p>
+                    )}
+                  </div>
+                  <p className="hero-sub">{identity.tagline}</p>
+                  {identity.blurb && (
+                    <blockquote>{ticks(identity.blurb)}</blockquote>
+                  )}
                   <div className="hero-cta">
                     <a
                       className="gh-btn primary"
                       {...link(pagePath('timeline'))}
                     >
-                      <IconBranch width={14} height={14} /> View experience
+                      <IconBranch width={16} height={16} /> View experience
                     </a>
                     <a className="gh-btn" href="#work">
-                      <IconRepo width={14} height={14} /> Explore projects
+                      <IconRepo width={16} height={16} /> Explore projects
                     </a>
-                    <a className="gh-btn" href={`mailto:${identity.email}`}>
-                      <IconMail width={14} height={14} /> Email me
+                    <a className="hero-email" href={`mailto:${identity.email}`}>
+                      Email me <span aria-hidden="true">↗</span>
                     </a>
                   </div>
                   {NOTE_URL && (

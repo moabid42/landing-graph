@@ -14,7 +14,7 @@ export default function ProfileHighlights() {
       className="profile-overview"
       aria-label="Profile highlights"
     >
-      <div className="profile-overview-head">
+      <div className="sec-head profile-overview-head">
         <h2>Highlights</h2>
         <SectionLink page="timeline">View full timeline</SectionLink>
       </div>
@@ -23,8 +23,8 @@ export default function ProfileHighlights() {
           <li key={title}>
             <IconIssueOpen
               className="profile-issue-icon"
-              width={22}
-              height={22}
+              width={18}
+              height={18}
             />
             <div>
               <h3>{title}</h3>
