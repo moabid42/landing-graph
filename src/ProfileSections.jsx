@@ -1,6 +1,16 @@
 import { useEffect } from 'react'
 import config from '../site.config.js'
-import { IconRepo, IconFlask, IconTag, IconBook, IconMail } from './icons.jsx'
+import {
+  IconRepo,
+  IconFlask,
+  IconTag,
+  IconBook,
+  IconMail,
+  IconMedium,
+  IconResearchGate,
+  IconInstagram,
+  IconSubstack,
+} from './icons.jsx'
 import { pagePath } from './paths.js'
 import { link } from './router.js'
 import ArchiveControls from './ArchiveControls.jsx'
@@ -32,6 +42,14 @@ const remoteNotes = {
   linkedin: 'Professional background and updates.',
   medium: 'Articles and technical writing.',
   researchgate: 'Publications and full texts.',
+  instagram: 'Photos and updates.',
+  substack: 'Newsletter and essays.',
+}
+const contactProfiles = {
+  medium: { label: 'Medium', Icon: IconMedium },
+  researchgate: { label: 'ResearchGate', Icon: IconResearchGate },
+  instagram: { label: 'Instagram', Icon: IconInstagram },
+  substack: { label: 'Substack', Icon: IconSubstack },
 }
 
 export function SectionLink({ page, children }) {
@@ -403,9 +421,29 @@ export function Contact({ full = false }) {
           </ul>
         </div>
       )}
-      <a className="gh-btn primary big-cta" href={MAILTO}>
-        <IconMail width={14} height={14} /> Email me
-      </a>
+      <div className="contact-actions">
+        <a className="gh-btn primary" href={MAILTO}>
+          <IconMail width={14} height={14} /> Email me
+        </a>
+        {links
+          .filter((remote) => contactProfiles[remote.name])
+          .map((remote) => {
+            const { label, Icon } = contactProfiles[remote.name]
+            return (
+              <a
+                key={remote.name}
+                className="gh-btn contact-profile"
+                href={remote.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                title={label}
+              >
+                <Icon width={18} height={18} />
+              </a>
+            )
+          })}
+      </div>
     </section>
   )
 }

@@ -992,6 +992,14 @@ html[data-theme='light'] .worktime.part { color: color-mix(in srgb, var(--c-part
 }
 
 /* ===================== contact ===================== */
+.contact-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.contact-actions .contact-profile {
+  width: 40px; height: 40px; min-height: 40px; padding: 0; justify-content: center;
+}
+@media (max-width: 699px) {
+  .contact-actions .contact-profile { width: 36px; height: 36px; min-height: 36px; }
+}
+@media (max-width: 359px) { .contact-actions { gap: 6px; } }
 .spoken-languages { margin-bottom: 24px; }
 .spoken-languages h3 { margin-bottom: 12px; font-size: 14px; font-weight: 600; }
 .spoken-language-bar { display: flex; gap: 2px; height: 8px; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }

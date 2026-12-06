@@ -87,6 +87,8 @@ export default {
       url: 'https://www.researchgate.net/profile/Mouad-Abid',
       kind: 'fetch',
     },
+    { name: 'instagram', url: 'https://www.instagram.com/moabid.me/', kind: 'fetch' },
+    { name: 'substack', url: 'https://substack.com/@moabid', kind: 'fetch' },
   ],
 
   // --------------------------------------------------------------------- seo
