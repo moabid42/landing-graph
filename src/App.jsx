@@ -7,6 +7,7 @@ import {
   useState,
 } from 'react'
 import ProfileHighlights from './ProfileHighlights.jsx'
+import HeroVisual from './HeroVisual.jsx'
 import SectionNav from './SectionNav.jsx'
 import Writing from './Writing.jsx'
 import { Pinned, Research, Contact } from './ProfileSections.jsx'
@@ -217,47 +218,53 @@ export default function App() {
                     </p>
                   )}
                 </div>
-                <div className="readme-body">
-                  <div className="hero-heading">
-                    <h1>{identity.name}</h1>
-                    {identity.jobTitle && (
-                      <p className="hero-role">{identity.jobTitle}</p>
+                <div className="readme-body hero-layout">
+                  <div className="hero-copy">
+                    <div className="hero-heading">
+                      <h1>{identity.name}</h1>
+                      {identity.jobTitle && (
+                        <p className="hero-role">{identity.jobTitle}</p>
+                      )}
+                    </div>
+                    <p className="hero-sub">{identity.tagline}</p>
+                    {identity.blurb && (
+                      <blockquote>{ticks(identity.blurb)}</blockquote>
+                    )}
+                    <div className="hero-cta">
+                      <a
+                        className="gh-btn primary"
+                        {...link(pagePath('timeline'))}
+                      >
+                        <IconBranch width={16} height={16} /> View experience
+                      </a>
+                      <a className="gh-btn" href="#work">
+                        <IconRepo width={16} height={16} /> Explore projects
+                      </a>
+                      <a
+                        className="hero-email"
+                        href={`mailto:${identity.email}`}
+                      >
+                        Email me <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                    {NOTE_URL && (
+                      <aside className="gh-note">
+                        <p className="note-head">
+                          <IconInfo width={16} height={16} /> Note
+                        </p>
+                        <p className="note-body">{note.text}</p>
+                        <a
+                          className="note-link"
+                          href={NOTE_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {note.label} <span aria-hidden="true">↗</span>
+                        </a>
+                      </aside>
                     )}
                   </div>
-                  <p className="hero-sub">{identity.tagline}</p>
-                  {identity.blurb && (
-                    <blockquote>{ticks(identity.blurb)}</blockquote>
-                  )}
-                  <div className="hero-cta">
-                    <a
-                      className="gh-btn primary"
-                      {...link(pagePath('timeline'))}
-                    >
-                      <IconBranch width={16} height={16} /> View experience
-                    </a>
-                    <a className="gh-btn" href="#work">
-                      <IconRepo width={16} height={16} /> Explore projects
-                    </a>
-                    <a className="hero-email" href={`mailto:${identity.email}`}>
-                      Email me <span aria-hidden="true">↗</span>
-                    </a>
-                  </div>
-                  {NOTE_URL && (
-                    <aside className="gh-note">
-                      <p className="note-head">
-                        <IconInfo width={16} height={16} /> Note
-                      </p>
-                      <p className="note-body">{note.text}</p>
-                      <a
-                        className="note-link"
-                        href={NOTE_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {note.label} <span aria-hidden="true">↗</span>
-                      </a>
-                    </aside>
-                  )}
+                  <HeroVisual />
                 </div>
               </div>
             </section>
