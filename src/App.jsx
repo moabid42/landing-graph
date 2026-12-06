@@ -83,6 +83,10 @@ export default function App() {
   const route = useRoute()
   const { slug, page, pathname, hash, scroll } = route
   const post = slug ? POSTS.find((p) => p.slug === slug) : null
+  const fallbackSlide =
+    route.navigated &&
+    !document.startViewTransition &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   // The README tab and the crumb go to the bare site root, the way a logo
   // does: no fragment left in the address bar afterwards.
@@ -185,108 +189,113 @@ export default function App() {
       </header>
 
       <main id="top" tabIndex={-1}>
-        {post ? (
-          <Suspense
-            fallback={
-              <p className="post-page" role="status">
-                Loading article…
-              </p>
-            }
-          >
-            <PostPage key={post.slug} post={post} />
-          </Suspense>
-        ) : page ? (
-          <SectionPage key={page} page={page} />
-        ) : (
-          <div className="home-page">
-            {/* ---------- README hero ---------- */}
-            <section className="hero" aria-label="Intro">
-              <div className="readme">
-                <div className="readme-head">
-                  <span className="hero-file">
-                    <IconBook width={14} height={14} /> README.md
-                  </span>
-                  {identity.status && (
-                    <p className="hero-status">
-                      <span className="status">
-                        <span className="dot" aria-hidden="true" />
-                        {identity.status}
-                      </span>
-                      {identity.location && (
-                        <span className="loc">{identity.location}</span>
-                      )}
-                    </p>
-                  )}
-                </div>
-                <div className="readme-body hero-layout">
-                  <div className="hero-copy">
-                    <div className="hero-heading">
-                      <h1>{identity.name}</h1>
-                      {identity.jobTitle && (
-                        <p className="hero-role">{identity.jobTitle}</p>
-                      )}
-                      {identity.status && (
-                        <p className="hero-current-status">
+        <div
+          key={pathname}
+          className={`route-content${fallbackSlide ? ' route-enter' : ''}`}
+        >
+          {post ? (
+            <Suspense
+              fallback={
+                <p className="post-page" role="status">
+                  Loading article…
+                </p>
+              }
+            >
+              <PostPage key={post.slug} post={post} />
+            </Suspense>
+          ) : page ? (
+            <SectionPage key={page} page={page} />
+          ) : (
+            <div className="home-page">
+              {/* ---------- README hero ---------- */}
+              <section className="hero" aria-label="Intro">
+                <div className="readme">
+                  <div className="readme-head">
+                    <span className="hero-file">
+                      <IconBook width={14} height={14} /> README.md
+                    </span>
+                    {identity.status && (
+                      <p className="hero-status">
+                        <span className="status">
                           <span className="dot" aria-hidden="true" />
                           {identity.status}
-                        </p>
-                      )}
-                    </div>
-                    <p className="hero-sub">{identity.tagline}</p>
-                    {identity.blurb && (
-                      <blockquote>{ticks(identity.blurb)}</blockquote>
-                    )}
-                    <div className="hero-cta">
-                      <a
-                        className="gh-btn primary"
-                        {...link(pagePath('timeline'))}
-                      >
-                        <IconBranch width={16} height={16} /> View experience
-                      </a>
-                      <a className="gh-btn" href="#work">
-                        <IconRepo width={16} height={16} /> Explore projects
-                      </a>
-                      <a
-                        className="hero-email"
-                        href={`mailto:${identity.email}`}
-                      >
-                        Email me <span aria-hidden="true">↗</span>
-                      </a>
-                    </div>
-                    {NOTE_URL && (
-                      <aside className="gh-note">
-                        <p className="note-head">
-                          <IconInfo width={16} height={16} /> Note
-                        </p>
-                        <p className="note-body">{note.text}</p>
-                        <a
-                          className="note-link"
-                          href={NOTE_URL}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {note.label} <span aria-hidden="true">↗</span>
-                        </a>
-                      </aside>
+                        </span>
+                        {identity.location && (
+                          <span className="loc">{identity.location}</span>
+                        )}
+                      </p>
                     )}
                   </div>
-                  <HeroVisual />
+                  <div className="readme-body hero-layout">
+                    <div className="hero-copy">
+                      <div className="hero-heading">
+                        <h1>{identity.name}</h1>
+                        {identity.jobTitle && (
+                          <p className="hero-role">{identity.jobTitle}</p>
+                        )}
+                        {identity.status && (
+                          <p className="hero-current-status">
+                            <span className="dot" aria-hidden="true" />
+                            {identity.status}
+                          </p>
+                        )}
+                      </div>
+                      <p className="hero-sub">{identity.tagline}</p>
+                      {identity.blurb && (
+                        <blockquote>{ticks(identity.blurb)}</blockquote>
+                      )}
+                      <div className="hero-cta">
+                        <a
+                          className="gh-btn primary"
+                          {...link(pagePath('timeline'))}
+                        >
+                          <IconBranch width={16} height={16} /> View experience
+                        </a>
+                        <a className="gh-btn" href="#work">
+                          <IconRepo width={16} height={16} /> Explore projects
+                        </a>
+                        <a
+                          className="hero-email"
+                          href={`mailto:${identity.email}`}
+                        >
+                          Email me <span aria-hidden="true">↗</span>
+                        </a>
+                      </div>
+                      {NOTE_URL && (
+                        <aside className="gh-note">
+                          <p className="note-head">
+                            <IconInfo width={16} height={16} /> Note
+                          </p>
+                          <p className="note-body">{note.text}</p>
+                          <a
+                            className="note-link"
+                            href={NOTE_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {note.label} <span aria-hidden="true">↗</span>
+                          </a>
+                        </aside>
+                      )}
+                    </div>
+                    <HeroVisual />
+                  </div>
                 </div>
-              </div>
-            </section>
+              </section>
 
-            <ProfileHighlights />
+              <ProfileHighlights />
 
-            <Pinned />
+              <Pinned />
 
-            {/* ---------- writing ---------- */}
-            <Writing mediumUrl={MEDIUM_URL} />
+              {/* ---------- writing ---------- */}
+              <Writing mediumUrl={MEDIUM_URL} />
 
-            <Research />
+              <Research />
 
-            <Contact />
-          </div>
-        )}
+              <Contact />
+            </div>
+          )}
+        </div>
       </main>
 
       <footer>

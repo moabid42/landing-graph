@@ -90,6 +90,23 @@ code { font-family: var(--mono); font-size: 0.9em; }
 ::selection { background: color-mix(in srgb, var(--link) 35%, transparent); }
 
 main { max-width: var(--page-width); margin: 0 auto; padding: 0 var(--page-gutter); }
+.route-content { min-height: 1px; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (view-transition-name: route-content) {
+    .route-content { view-transition-name: route-content; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+    ::view-transition-old(route-content) { animation: route-slide-out 220ms ease-in both; }
+    ::view-transition-new(route-content) { animation: route-slide-in 260ms ease-out both; }
+  }
+  .route-content.route-enter { animation: route-slide-in 260ms ease-out both; }
+}
+@keyframes route-slide-out {
+  to { opacity: 0; transform: translateX(-24px); }
+}
+@keyframes route-slide-in {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
 section {
   --section-pad: 72px;
   padding: var(--section-pad) 0 24px;

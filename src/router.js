@@ -1,5 +1,6 @@
 // Real paths for the README, section pages and individual posts.
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { pageFromPath, pagePath, postPath, slugFromPath } from './paths.js'
 
 const currentRoute = () => ({
@@ -27,22 +28,23 @@ export function go(path) {
     path ===
     window.location.pathname + window.location.search + window.location.hash
   )
-    return
+    return false
   window.history.replaceState(
     { ...window.history.state, scroll: [window.scrollX, window.scrollY] },
     ''
   )
   window.history.pushState({ scroll: [0, 0] }, '', path)
   window.dispatchEvent(new PopStateEvent('popstate'))
+  return true
 }
 
 // A real href is what makes the link work for middle click, cmd-click, "copy
 // link address" and every crawler; the handler is only there to skip the
 // reload on an ordinary left click.
 /**
- * Props for an in-site link. Spread onto an <a>. `after` runs once the click
- * is handled, whether or not the route actually moved — a link back to a page
- * you are already on still has somewhere to put you.
+ * Props for an in-site link. Spread onto an <a>. `after` handles a click on
+ * the current route; a new route restores its own scroll position after it
+ * renders, so scrolling here would disturb the outgoing page snapshot.
  */
 export function link(path, after) {
   return {
@@ -51,8 +53,7 @@ export function link(path, after) {
       if (e.defaultPrevented || e.button !== 0) return
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
       e.preventDefault()
-      go(path)
-      after?.()
+      if (!go(path)) after?.()
     },
   }
 }
@@ -60,6 +61,8 @@ export function link(path, after) {
 /** Route identity and scroll position for browser history navigation. */
 export function useRoute() {
   const [route, setRoute] = useState(currentRoute)
+  const pathRef = useRef(route.pathname)
+  const transitionRef = useRef(null)
   useEffect(() => {
     const restoration = window.history.scrollRestoration
     window.history.scrollRestoration = 'manual'
@@ -67,7 +70,35 @@ export function useRoute() {
       // A legacy link followed from an already-open page changes the hash
       // without reloading, so main.jsx never sees it.
       upgradeLegacyUrl()
-      setRoute(currentRoute())
+      const next = currentRoute()
+      const changedPage = pathRef.current !== next.pathname
+      next.navigated = changedPage
+      pathRef.current = next.pathname
+      if (
+        changedPage &&
+        document.startViewTransition &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        transitionRef.current?.skipTransition()
+        const transition = document.startViewTransition(() => {
+          // Capture the new page after React has committed it, including its
+          // restored scroll position, rather than snapshotting the old DOM.
+          flushSync(() => setRoute(next))
+        })
+        transitionRef.current = transition
+        transition.finished.then(
+          () => {
+            if (transitionRef.current === transition)
+              transitionRef.current = null
+          },
+          () => {
+            if (transitionRef.current === transition)
+              transitionRef.current = null
+          }
+        )
+      } else {
+        setRoute(next)
+      }
     }
     window.addEventListener('popstate', on)
     window.addEventListener('hashchange', on)
