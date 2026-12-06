@@ -28,3 +28,16 @@ test('page changes slide, while reduced motion changes pages immediately', async
   await expect(page.locator('.hero h1')).toBeVisible()
   await expect.poll(() => page.evaluate(() => window.routeTransitions)).toBe(1)
 })
+
+test('rapid navigation settles on the most recent page', async ({ page }) => {
+  await page.goto(url())
+  await page.evaluate(
+    ({ work, writing }) => {
+      document.querySelector(`.gh-tabs a[href="${work}"]`).click()
+      document.querySelector(`.gh-tabs a[href="${writing}"]`).click()
+    },
+    { work: pagePath('work'), writing: pagePath('writing') }
+  )
+  await expect(page).toHaveURL(url(pagePath('writing')))
+  await expect(page.locator('h1')).toHaveText('Writing')
+})

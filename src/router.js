@@ -63,6 +63,7 @@ export function useRoute() {
   const [route, setRoute] = useState(currentRoute)
   const pathRef = useRef(route.pathname)
   const transitionRef = useRef(null)
+  const navigationRef = useRef(0)
   useEffect(() => {
     const restoration = window.history.scrollRestoration
     window.history.scrollRestoration = 'manual'
@@ -71,6 +72,7 @@ export function useRoute() {
       // without reloading, so main.jsx never sees it.
       upgradeLegacyUrl()
       const next = currentRoute()
+      const navigation = ++navigationRef.current
       const changedPage = pathRef.current !== next.pathname
       next.navigated = changedPage
       pathRef.current = next.pathname
@@ -79,8 +81,17 @@ export function useRoute() {
         document.startViewTransition &&
         !window.matchMedia('(prefers-reduced-motion: reduce)').matches
       ) {
-        transitionRef.current?.skipTransition()
+        // A second click can arrive before the first transition's update
+        // callback runs. Commit the latest route immediately in that case;
+        // the older callback must never replace it afterward.
+        if (transitionRef.current) {
+          transitionRef.current.skipTransition()
+          transitionRef.current = null
+          flushSync(() => setRoute(next))
+          return
+        }
         const transition = document.startViewTransition(() => {
+          if (navigation !== navigationRef.current) return
           // Capture the new page after React has committed it, including its
           // restored scroll position, rather than snapshotting the old DOM.
           flushSync(() => setRoute(next))

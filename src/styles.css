@@ -456,7 +456,7 @@ html[data-theme='light'] .hero-visual {
 .archive-count { margin-top: 4px; color: var(--muted); font: 11px var(--mono); }
 .archive-sort { position: relative; flex: none; max-width: 100%; }
 .archive-sort-toggle { min-height: 32px; gap: 6px; padding: 5px 10px; font-size: 12px; }
-.archive-sort-prefix { color: color-mix(in srgb, var(--muted) 80%, var(--fg)); font-weight: 400; }
+.archive-sort-prefix { color: var(--fg); font-weight: 400; }
 .archive-sort-toggle svg { flex: none; color: var(--muted); }
 .archive-sort-toggle:hover, .archive-sort-toggle[aria-expanded='true'] { background: color-mix(in srgb, var(--muted) 12%, var(--btn-bg)); }
 .archive-sort-menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 20; width: 224px; max-width: calc(100vw - 48px); padding-bottom: 4px; overflow: hidden; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; box-shadow: 0 8px 24px color-mix(in srgb, #000 25%, transparent); }

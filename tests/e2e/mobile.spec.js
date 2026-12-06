@@ -248,7 +248,9 @@ test.describe('the mobile section navigation', () => {
         .poll(async () => {
           const heading = await page.locator('h1').boundingBox()
           const header = await page.locator('.gh-header').boundingBox()
-          return heading.y >= header.y + header.height
+          return heading && header
+            ? heading.y >= header.y + header.height
+            : false
         })
         .toBe(true)
     }
