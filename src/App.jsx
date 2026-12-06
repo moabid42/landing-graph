@@ -225,6 +225,12 @@ export default function App() {
                       {identity.jobTitle && (
                         <p className="hero-role">{identity.jobTitle}</p>
                       )}
+                      {identity.status && (
+                        <p className="hero-current-status">
+                          <span className="dot" aria-hidden="true" />
+                          {identity.status}
+                        </p>
+                      )}
                     </div>
                     <p className="hero-sub">{identity.tagline}</p>
                     {identity.blurb && (
