@@ -13,20 +13,27 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { isOpenGraph, jsonLd, tagsFor } from '../src/seo/meta.js'
-import { BASE, absolute, feedPath, postPath, pagePath } from '../src/paths.js'
+import {
+  BASE,
+  absolute,
+  feedPath,
+  postPath,
+  pagePath,
+  slugFromPath,
+} from '../src/paths.js'
 import { PAGES } from '../src/pages.js'
 import { pageMarkdown } from './pageSnapshot.js'
 import { profile } from './llmsFiles.js'
 import { postMarkdown, readPosts } from './posts.js'
 import { withSnapshot } from './snapshot.js'
+import { bootKind, requestedPath, withBootSkeleton } from './bootSkeleton.js'
 
 // The placeholder in index.html, and the fence the post pages cut along.
 const MARKER = '<!--seo-->'
 const START = '<!--seo:start-->'
 const END = '<!--seo:end-->'
 const BLOCK = new RegExp(`${START}[\\s\\S]*?${END}`)
-const shellFor = (html, kind) =>
-  html.replace('class="boot-skeleton"', `class="boot-skeleton boot-${kind}"`)
+const bootCss = readFileSync(new URL('./boot.css', import.meta.url), 'utf8')
 
 const esc = (s) =>
   String(s)
@@ -83,8 +90,24 @@ export default function prerender({
 
     // Dev and build both get the generated block, so what you see locally is
     // what ships.
-    transformIndexHtml(html) {
-      return html.includes(MARKER) ? html.replace(MARKER, head(null)) : html
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html, context) {
+        const path = requestedPath(context)
+        const route = bootKind(path)
+        const page = Object.hasOwn(PAGES, route) ? route : null
+        const slug = route === 'post' ? slugFromPath(path) : null
+        const post = slug
+          ? readPosts(blogDir).find((candidate) => candidate.slug === slug)
+          : null
+        const withHead = html.includes(MARKER)
+          ? html.replace(MARKER, head(post, page))
+          : html
+        return withBootSkeleton(
+          withHead.replace('<!--boot-css-->', bootCss),
+          route
+        )
+      },
     },
 
     // After Vite has written index.html, so the copies carry the real hashed
@@ -112,7 +135,7 @@ export default function prerender({
         writeFileSync(
           join(directory, 'index.html'),
           withSnapshot(
-            shellFor(html.replace(BLOCK, head(null, page)), 'page'),
+            withBootSkeleton(html.replace(BLOCK, head(null, page)), page),
             markdown
           )
         )
@@ -131,7 +154,7 @@ export default function prerender({
         writeFileSync(
           file,
           withSnapshot(
-            shellFor(html.replace(BLOCK, head(post)), 'article'),
+            withBootSkeleton(html.replace(BLOCK, head(post)), 'post'),
             postMarkdown(post)
           )
         )

@@ -4,18 +4,40 @@ import { link } from './router.js'
 
 const widths = ['100%', '94%', '72%', '98%', '86%', '64%']
 
-export function ArticleBodySkeleton({ label = 'Loading article' }) {
+export function ArticleBodySkeleton() {
   return (
     <div
       className="content-skeleton article-body-skeleton"
       role="status"
-      aria-label={label}
+      aria-label="Loading article"
     >
       <div className="skeleton-copy" aria-hidden="true">
         {widths.map((width, index) => (
           <span key={index} className="skeleton-line" style={{ width }} />
         ))}
         <span className="skeleton-gap" />
+        {widths.slice(0, 4).map((width, index) => (
+          <span key={index} className="skeleton-line" style={{ width }} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export function ProfileBodySkeleton() {
+  return (
+    <div
+      className="content-skeleton article-body-skeleton profile-body-skeleton"
+      role="status"
+      aria-label="Loading profile"
+    >
+      <div className="skeleton-copy" aria-hidden="true">
+        <span className="skeleton-line profile-section-line" />
+        {widths.slice(0, 3).map((width, index) => (
+          <span key={index} className="skeleton-line" style={{ width }} />
+        ))}
+        <span className="skeleton-quote" />
+        <span className="skeleton-line profile-section-line" />
         {widths.slice(0, 4).map((width, index) => (
           <span key={index} className="skeleton-line" style={{ width }} />
         ))}
@@ -65,7 +87,7 @@ export function SoulSkeleton({ info }) {
             <h1>{info.title}</h1>
             <p className="hero-sub">{info.description}</p>
           </div>
-          <ArticleBodySkeleton label="Loading profile" />
+          <ProfileBodySkeleton />
         </div>
       </article>
     </div>
