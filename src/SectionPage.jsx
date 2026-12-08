@@ -11,6 +11,7 @@ import { IconBook } from './icons.jsx'
 import { Pinned, Research, Contact } from './ProfileSections.jsx'
 import Writing from './Writing.jsx'
 import ErrorBoundary from './ErrorBoundary.jsx'
+import { SoulSkeleton, TimelineSkeleton } from './LoadingSkeleton.jsx'
 
 // Keep the personal document out of the landing page's first download.
 const Soul = lazy(() => import('./Soul.jsx'))
@@ -38,13 +39,7 @@ export default function SectionPage({ page }) {
         </p>
         {page === 'soul' ? (
           <ErrorBoundary label="This page">
-            <Suspense
-              fallback={
-                <p className="post-status loading" aria-live="polite">
-                  Loading…
-                </p>
-              }
-            >
+            <Suspense fallback={<SoulSkeleton info={info} />}>
               <Soul info={info} />
             </Suspense>
           </ErrorBoundary>
@@ -72,13 +67,7 @@ export default function SectionPage({ page }) {
       {page === 'timeline' && (
         <section id="timeline" aria-label="Timeline">
           <ErrorBoundary label="The timeline">
-            <Suspense
-              fallback={
-                <p className="post-status" role="status">
-                  Loading timeline…
-                </p>
-              }
-            >
+            <Suspense fallback={<TimelineSkeleton />}>
               <Timeline full />
             </Suspense>
           </ErrorBoundary>

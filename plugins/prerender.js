@@ -25,6 +25,8 @@ const MARKER = '<!--seo-->'
 const START = '<!--seo:start-->'
 const END = '<!--seo:end-->'
 const BLOCK = new RegExp(`${START}[\\s\\S]*?${END}`)
+const shellFor = (html, kind) =>
+  html.replace('class="boot-skeleton"', `class="boot-skeleton boot-${kind}"`)
 
 const esc = (s) =>
   String(s)
@@ -109,7 +111,10 @@ export default function prerender({
         const markdown = pageMarkdown(page, posts, timelineDir)
         writeFileSync(
           join(directory, 'index.html'),
-          withSnapshot(html.replace(BLOCK, head(null, page)), markdown)
+          withSnapshot(
+            shellFor(html.replace(BLOCK, head(null, page)), 'page'),
+            markdown
+          )
         )
         writeFileSync(join(directory, 'index.md'), markdown)
       }
@@ -125,7 +130,10 @@ export default function prerender({
         mkdirSync(dirname(file), { recursive: true })
         writeFileSync(
           file,
-          withSnapshot(html.replace(BLOCK, head(post)), postMarkdown(post))
+          withSnapshot(
+            shellFor(html.replace(BLOCK, head(post)), 'article'),
+            postMarkdown(post)
+          )
         )
         // Beside it, the post as plain markdown: the text itself, for AI
         // tools and readers that never run the script that draws the page.

@@ -929,20 +929,37 @@ html[data-theme='light'] .worktime.part { color: color-mix(in srgb, var(--c-part
 }
 .md-mermaid-err code { color: #f85149; }
 
-/* Shown while a post body loads, and if it fails. Same reasoning as the
-   mermaid placeholder above: brief, but it still has to be readable. */
+/* Keep post load failures readable against the panel. */
 .post-status {
   color: var(--fg); font-family: var(--mono); font-size: 12px;
   padding: 10px 0;
 }
-/* Hold a screenful open for the body that is on its way. Without it the page
-   is shorter than the window until the chunk lands, and then everything below
-   the title jumps down at once — the footer visibly, and on Linux and Windows
-   every element on screen, because that is also the frame the scrollbar
-   appears in. Reserving the space costs nothing and the arrival is silent.
-   The failure message above keeps its natural height; there is nothing left
-   to make room for. */
-.post-status.loading { min-height: 70vh; }
+
+/* Reserve space for deferred content so the footer and scrollbar stay put. */
+.content-skeleton { color: var(--fg); }
+.skeleton-line {
+  display: block; height: 13px; max-width: 100%; border-radius: 4px;
+  background: color-mix(in srgb, var(--muted) 19%, var(--bg));
+  animation: skeleton-pulse 1.8s ease-in-out infinite;
+}
+.skeleton-copy { display: flex; flex-direction: column; gap: 14px; padding-top: 24px; }
+.skeleton-gap { height: 14px; }
+.article-body-skeleton { min-height: 70vh; }
+.timeline-skeleton { min-height: 70vh; }
+.timeline-skeleton-controls { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0; }
+.timeline-skeleton-controls .skeleton-line { width: 110px; height: 32px; border-radius: 6px; }
+.timeline-skeleton-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.timeline-skeleton-item { display: flex; flex-direction: column; gap: 14px; min-height: 154px; padding: 20px; border: 1px solid var(--border); border-radius: 6px; }
+.timeline-skeleton-item .skeleton-line:first-child { width: 35%; }
+.timeline-skeleton-item .skeleton-line:nth-child(2) { width: 76%; height: 18px; }
+.timeline-skeleton-item .skeleton-line:last-child { width: 90%; }
+@keyframes skeleton-pulse { 50% { opacity: .48; } }
+@media (max-width: 699px) {
+  .timeline-skeleton-items { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-line { animation: none; }
+}
 
 /* Writing follows the same compact log as the timeline. */
 #all-writing { scroll-margin-top: calc(var(--header-height, 128px) + 16px); }

@@ -33,10 +33,13 @@ describe('toHtml', () => {
 })
 
 describe('withSnapshot', () => {
-  it('fills the empty root with a hidden copy of the text', () => {
-    const html = withSnapshot('<body><div id="root"></div></body>', '# Hi')
+  it('adds hidden text beside the loading shell', () => {
+    const html = withSnapshot(
+      '<body><div id="root"><div class="boot-skeleton"></div><!--snapshot--></div></body>',
+      '# Hi'
+    )
     expect(html).toContain(
-      '<div id="root"><div class="prerendered">\n<h1>Hi</h1>\n</div></div>'
+      '<div class="boot-skeleton"></div><div class="prerendered">\n<h1>Hi</h1>\n</div>'
     )
   })
 })

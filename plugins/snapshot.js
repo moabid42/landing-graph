@@ -1,7 +1,7 @@
 // A plain html copy of a page's text, for readers that never run scripts.
 //
 // The app draws everything with javascript, so the html a crawler fetches is
-// an empty <div id="root">. Most AI crawlers stop there. This fills the root
+// a shell without readable content. Most AI crawlers stop there. This fills the root
 // with the same words as simple html — headings, paragraphs, lists, links,
 // pictures with their alt text — which React throws away the moment it
 // renders. The stylesheet keeps it out of sight until then (.prerendered in
@@ -104,12 +104,12 @@ export function toHtml(md) {
   return out.join('\n')
 }
 
-const ROOT = '<div id="root"></div>'
+const MARKER = '<!--snapshot-->'
 
-/** The page's html with its root filled by a hidden copy of the text. */
+/** Add a hidden text copy beside the boot shell. React replaces both. */
 export function withSnapshot(html, md) {
   return html.replace(
-    ROOT,
-    `<div id="root"><div class="prerendered">\n${toHtml(md)}\n</div></div>`
+    MARKER,
+    `<div class="prerendered">\n${toHtml(md)}\n</div>`
   )
 }

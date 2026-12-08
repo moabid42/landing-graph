@@ -6,6 +6,7 @@ import ErrorBoundary from '../ErrorBoundary.jsx'
 import { POSTS, loadBody } from './index.js'
 import { relatedPosts } from './related.js'
 import ContentTags from '../ContentTags.jsx'
+import { ArticleBodySkeleton } from '../LoadingSkeleton.jsx'
 
 export default function PostPage({ post }) {
   const [content, setContent] = useState(null)
@@ -83,9 +84,7 @@ export default function PostPage({ post }) {
                     it.
                   </p>
                 ) : body === null ? (
-                  <p className="post-status loading" aria-live="polite">
-                    Loading…
-                  </p>
+                  <ArticleBodySkeleton />
                 ) : (
                   <Markdown src={body} />
                 )}

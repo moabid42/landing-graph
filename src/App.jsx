@@ -12,6 +12,7 @@ import SectionNav from './SectionNav.jsx'
 import Writing from './Writing.jsx'
 import { Pinned, Research, Contact } from './ProfileSections.jsx'
 import SectionPage from './SectionPage.jsx'
+import { PostPageSkeleton } from './LoadingSkeleton.jsx'
 import { POSTS } from './blog/index.js'
 import { applyMeta } from './seo/apply.js'
 import { homePath, pagePath } from './paths.js'
@@ -194,13 +195,7 @@ export default function App() {
           className={`route-content${fallbackSlide ? ' route-enter' : ''}`}
         >
           {post ? (
-            <Suspense
-              fallback={
-                <p className="post-page" role="status">
-                  Loading article…
-                </p>
-              }
-            >
+            <Suspense fallback={<PostPageSkeleton post={post} />}>
               <PostPage key={post.slug} post={post} />
             </Suspense>
           ) : page ? (
