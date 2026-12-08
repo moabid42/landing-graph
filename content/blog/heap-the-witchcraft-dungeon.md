@@ -10,7 +10,7 @@ source: https://medium.com/@m0ab1d42/heap-the-witchcraft-dungeon-ac08e782fb49
 
 ![The words "the Heap." set large in a serif typeface](./blog/heap-the-witchcraft-dungeon/01.webp)
 
-As we ventured through the captivating realm of binaries, a treacherous dungeon named “The Heap” loomed before us. Bruh what is that ? He said, just a few moments later, and Hero named “GDB” pooped before us and said : “Fear not, my dear comrades, I am your trump card, follow me and I will lead you to the Boss Room”. We looked at him in confusion for a moment and then he said again: “Our ultimate triumph shall come in the form of conquering the Boss room and acquiring the glorious reverse shell!”. “Reverse shell, you say?” .“Indeed” he did say!
+As we ventured through the captivating realm of binaries, a treacherous dungeon named “The Heap” loomed before us. “Bruh, what is that?” he said. Just a few moments later, a hero named “GDB” popped up before us and said: “Fear not, my dear comrades, I am your trump card. Follow me and I will lead you to the Boss Room.” We looked at him in confusion, and then he said again: “Our ultimate triumph shall come from conquering the Boss Room and acquiring the glorious reverse shell!” “Reverse shell, you say?” “Indeed,” he said!
 
 Hold on tight, folks, because this article is strictly for the daredevils out there — those who possess profound knowledge of memory layouts and a dash of understanding about the whimsical ways of malloc and free!
 
@@ -125,7 +125,7 @@ void win(void)
 
 Within these sacred lines, we discover the heart of our quest. The code opens the “**flag.txt**” file and proudly displays the flag to the world.
 
-But how do we navigate our way to this win()? Let’s explore further. In the realm of the main() function, we encounter two buffers — **buf1** and **buf2**. These brave buffers, allocated with sizes of **0x10** and **0x20** respectively, hold the key to our success. **Buf2** is bestowed with random bytes and.
+But how do we navigate our way to this win()? Let’s explore further. In the realm of the main() function, we encounter two buffers — **buf1** and **buf2**. These brave buffers, allocated with sizes of **0x10** and **0x20** respectively, hold the key to our success. **Buf2** contains random bytes.
 
 Our journey continues as **buf1** is passed to the input() function, where the treacherous heap overflow vulnerability lies in wait. Feast your eyes upon the following excerpt:
 

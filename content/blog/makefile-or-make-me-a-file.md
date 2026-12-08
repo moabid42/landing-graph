@@ -8,7 +8,7 @@ summary: Makefiles from zero: rules, variables, pattern rules, and the tricks th
 source: https://medium.com/@m0ab1d42/makefile-or-make-me-a-file-fca04a7bfcc2
 ---
 
-Yep, today’s topic is Makefile—a taxi car that everyone uses, but only a few know how to use. But no worries, I got you! In this article, I will try to tackle the essence and bullet points of Makefiles and the absolute must thing you should know. Just get yourself a Coffee, relax and let's get started.
+Yep, today’s topic is Makefile—a taxi car that everyone uses, but only a few know how to use. But no worries, I got you! In this article, I will cover the essentials of Makefiles and the things you absolutely need to know. Just get yourself a coffee, relax, and let's get started.
 
 ![The GNU Make logo: the head of a gnu above the words GNU Make](./blog/makefile-or-make-me-a-file/01.webp)
 

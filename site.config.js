@@ -20,7 +20,7 @@ export default {
     // The README hero.
     name: 'Mouad Abid',
     tagline:
-      "I'm a software security engineer who designs systems where security, performance and weird edge cases collide. I build secure infrastructure, research how systems fail, and occasionally turn those failures into tools, papers and talks.",
+      "I'm an engineer who designs systems where security, performance and weird edge cases collide. I build secure infrastructure, research how systems fail, and occasionally turn those failures into tools, papers and talks.",
 
     // What you do, in the words a recruiter would search for. Shown above
     // your name on the homepage and included in the structured metadata.
@@ -29,20 +29,20 @@ export default {
     // Issue-style titles and compact detail lines below the introduction.
     highlights: [
       {
-        title: 'Designed, built, broke, fixed and secured global Schwarz Group Infra',
-        text: 'Backend, Infra, AI security · Blue, purple and red team flavors',
+        title: "Designed, built, broke, fixed, and secured Schwarz Group's global infrastructure",
+        text: 'Backend and infrastructure engineering · AI security · blue, purple, and red teaming',
       },
       {
         title: 'Founded and led L3AK into a top-10 CTF team worldwide',
-        text: '100+ researchers · 20 countries · CTFtime top 10 · 20k event participants',
+        text: '100+ researchers · 20+ countries · CTFtime top 20 · 20k event participants',
       },
       {
-        title: 'Contributed various research in cryptography, security and AI',
+        title: 'Contributed to research in cryptography, security, and AI',
         text: 'RCPRNG · Hook Oriented Programming · Attack-path planning',
       },
       {
         title: 'Integrated and secured 150,000+ point-of-sale systems',
-        text: 'Schwarz Digits · Retail infrastructure · Zero downtime',
+        text: 'Schwarz Digits · Retail infrastructure · 32 countries',
       },
     ],
 
@@ -67,7 +67,7 @@ export default {
   // strings label the page, navigation tab and search/share previews.
   soul: {
     title: 'WhoAmI',
-    description: 'My philosophy, the things I value, und co.',
+    description: 'My philosophy, the things I value, und Co.',
     updated: '2026-10-04',
   },
 

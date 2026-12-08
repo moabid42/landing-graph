@@ -12,7 +12,7 @@ Hello everyone, it has been quite a while since my last post. In the past few we
 
 You eventually reach a point where everything appears to be patched correctly, but NO, the moment you modify the binary, you’ll be surprised BY THE COMPILER THROWING SOME NEW TYPE OF SH\*\*\* THAT BREAKS YOUR ENTIRE LOGIC. I mean, it makes sense, right? How am I supposed to summarize the behavior of decades of compiler evolution and optimization in just a couple of hundred lines of code?
 
-Well, at least I tried to get something working, and I don’t regret the journey : ) . In this post, I’m gonna to talk about some of the most interesting and frustrating discoveries I made while working with PE files, especially some things that might be valuable for anyone attempting PE manipulation in the future.
+Well, at least I tried to get something working, and I don’t regret the journey :). In this post, I’m going to talk about some of the most interesting and frustrating discoveries I made while working with PE files, especially some things that might be valuable for anyone attempting PE manipulation in the future.
 
 **Disclaimer:** Parsing and extending PE sections is an extremely complex task and shouldn’t be your first choice if you’re just trying to inject shellcode into an arbitrary binary.
 
@@ -69,7 +69,7 @@ Here’s where things get complicated. The relationship between headers and sect
 
 **Address Calculations:** Virtual addresses must be calculated correctly based on the image base and previous sections. Each section’s virtual address must be aligned to SectionAlignment boundaries, and there can't be gaps or overlaps in the virtual address space.
 
-So basically, from this prescriptive, code caves are essentially just alignment fixes.
+So basically, from this perspective, code caves are essentially just alignment fixes.
 
 **Characteristics Synchronization:** Section characteristics must match their intended use. A section marked as executable but containing only read data will trigger DEP violations.
 
@@ -77,7 +77,7 @@ So basically, from this prescriptive, code caves are essentially just alignment 
 
 ![A hand-drawn Memory Mapping diagram, converting a section's raw offset on disk into its virtual address in memory](./blog/pe-hell/03.webp)
 
-*Malware Theory — Memory Mapping of PE File on Youtube*
+*Malware Theory — Memory Mapping of PE File on YouTube*
 
 When Windows loads a PE file, it doesn’t just copy it byte-for-byte into memory. Instead, it performs a complex mapping process:
 

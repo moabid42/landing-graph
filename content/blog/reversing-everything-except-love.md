@@ -17,9 +17,9 @@ Have you ever been curious about how certain programs operate or wondered how pe
 
 Oh, the joys of reversing! It’s like being a 🕵️ who can magically decipher the secrets of a program without even looking at its source code. Truly, a superpower only bestowed upon the chosen few!
 
-So, your mischievous friend **Foo** thought he could outsmart you by handing you a mysterious C binary. But little does he know that you’re about to embark on an epic journey of reverse engineering. Get ready to do your virtual Sherlock Holmes hat and unleash your inner detective! 🔍
+So, your mischievous friend **Foo** thought he could outsmart you by handing you a mysterious C binary. But little does he know that you’re about to embark on an epic journey of reverse engineering. Get ready to don your virtual Sherlock Holmes hat and unleash your inner detective! 🔍
 
-Now, imagine you have this binary file sitting innocently on your computer, teasing you with its enigmatic presence. You load it up, feeling the thrill of the unknown course through your veins. And voila! The program starts running, and asking you for secret code.
+Now, imagine you have this binary file sitting innocently on your computer, teasing you with its enigmatic presence. You load it up, feeling the thrill of the unknown course through your veins. And voilà! The program starts running and asks you for a secret code.
 
 ![A terminal running ./a.out, which asks who you are and demands the secret before it hands over its present](./blog/reversing-everything-except-love/02.webp)
 

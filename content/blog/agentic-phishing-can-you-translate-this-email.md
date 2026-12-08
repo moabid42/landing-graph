@@ -8,7 +8,7 @@ featured: false
 source: https://medium.com/@m0ab1d42/agentic-phishing-can-you-translate-this-email-e59a538bc399
 ---
 
-A few weeks ago I found that I could get Muse and Claude to follow instructions inside an email it was supposed to translate. That included searching for other emails and sending information out.
+A few weeks ago I found that I could get Muse and Claude to follow instructions inside an email they were supposed to translate. That included searching for other emails and sending information out.
 
 And what bothered me was how little effort it took.
 

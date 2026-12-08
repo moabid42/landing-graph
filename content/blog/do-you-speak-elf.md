@@ -14,7 +14,7 @@ Ahoy, folks! Welcome to the mystical land of Linux Kernel, where the quest for t
 
 ![Jackie Chan holding his head in disbelief, captioned "MIND = BLOWN"](./blog/do-you-speak-elf/02.webp)
 
-## Agenda :
+## Agenda:
 
 1.  ELF Architecture
 2.  Processing ELF binaries  

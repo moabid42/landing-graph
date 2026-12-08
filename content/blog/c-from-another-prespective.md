@@ -334,7 +334,8 @@ Overall, C is a powerful language that gives you a lot of control over the machi
 
 ### Resources :
 
-This Youtube Channel is Gold: https://www.youtube.com/watch?v=4OGMB4Fhh50&list=PLBlnK6fEyqRhX6r2uhhlubuF5QextdCSM  
+This YouTube channel is gold: https://www.youtube.com/watch?v=4OGMB4Fhh50&list=PLBlnK6fEyqRhX6r2uhhlubuF5QextdCSM
+
 I recommend watching as much as you can, but if you are looking for a specific topic, you can search for: name of the topic + neso academy (e.g pointers neso academy).  
 Also this: https://www.youtube.com/watch?v=443UNeGrFoM&t=1544s
 

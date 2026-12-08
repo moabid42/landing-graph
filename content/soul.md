@@ -19,11 +19,11 @@ I started working at thirteen, right after finishing primary school. I spent my 
 
 And honestly, you learn quite a bit about people when you work in their homes.
 
-Some respected the work and appreciated that you knew how to fix their problem. Others treated you like they are doing you a FAVOR by calling YOU for help.
+Some respected the work and appreciated that you knew how to fix their problem. Others treated you like they were doing you a FAVOR by calling YOU for help.
 
-Like dude you called me for help. HELLO???
+Like, dude, you called me for help. HELLO???
 
-Then there were the ones who wanted the whole job done, cleaned and sometimes with an additional "can you check my refrigerator" task but somehow find it suddenly **very** inconvinient and **expensive** to pay for the agreed installation.
+Then there were the ones who wanted the whole job done and cleaned up, sometimes with an extra "can you check my refrigerator?" task, but suddenly found it **very** inconvenient and **expensive** to pay the agreed price for the installation.
 
 This was my first interaction with NPCs fr :\
 
@@ -33,10 +33,10 @@ Don't get the wrong idea tho.
 
 My family always made sure I had a warm meal, clothes, and everything I "needed".
 
-It is true we never had the luxuary to get every fish in the ocean.
+It is true we never had the luxury of getting every fish in the ocean.
 BUT! My father made sure we learned how to fish ourselves.
 
-Toys. My first phone. My first laptop. My first PC. Trips. Going outs.
+Toys. My first phone. My first laptop. My first PC. Trips. Outings.
 
 Summer jobs, errands, good grades. That was how I earned them.
 
@@ -44,9 +44,9 @@ And I'm glad he raised me that way. I learned to manage my money, take responsib
 
 So yes, **I am still proud that I can install an AC.**
 
-AH! And whenever I go back to Morocco, I still go out on jobs with my uncle. It brings back a lot of memories, and I get to spend that time with him. 
+AH! And whenever I go back to Morocco, I still go out on jobs with my uncle. It brings back a lot of memories, and I get to spend that time with him.
 
-Life wasn't as pink as I am trying to paint it. But you know what they say.
+Life wasn't as rosy as I'm making it sound. But you know what they say.
 
 > Don't let a few bad apples spoil the whole bunch.
 
@@ -64,9 +64,9 @@ There were nights sleeping on the street. Nights sleeping at school. Surviving o
 
 Those are parts of my story too.
 
-It was indeed God's plans. And only when you zoom out, you see how all the pieces fit together.
+It was indeed God's plan. Only when you zoom out do you see how all the pieces fit together.
 
-When I look back, I see how much my childhood had prepared me for what came next. I had already learned to work, to adapt, to deal with difficult situations, and all only with what I had available.
+When I look back, I see how much my childhood had prepared me for what came next. I had already learned to work, adapt, and deal with difficult situations using only what I had available.
 
 Without that upbringing, I honestly think I would have given up in my first month.
 
@@ -76,7 +76,7 @@ What matters to me is being able to change with the situation while keeping hold
 
 ![sabr](./soul/germany-arc.png)
 
-*"sabr" is the only word without an opposite* 
+*"sabr" is the only word without an opposite*
 
 ## Curiosity built this mind
 
@@ -96,7 +96,7 @@ Writing is how I work through a lot of these thoughts. Putting something into wo
 
 So yes, **curiosity built this mind.**
 
-And, I would like to keep giving it room to do that.
+And I would like to keep giving it room to do that.
 
 ![canon abstraction](./soul/improvisation-30.webp)
 
@@ -122,7 +122,7 @@ And football has been there for as long as I can remember. I still play with fri
 
 ![beginner again](./soul/beginner-again.png)
 
-*This guy is THE representation of Beginner and Again*
+*This guy is THE embodiment of being a beginner. Again.*
 
 ## Sweat is the prize
 
@@ -138,7 +138,7 @@ The difficult part gives the result weight.
 
 And yes, some of the words that have stayed with me come from *Naruto*. Pain's insistence on knowing pain before understanding peace speaks to something I recognise in my own life.
 
-Struggle changes how I experience happiness. Effort changes how I experience achievement. After being through something difficult, I understand the relief on the other side differently.
+Struggle changes how I experience happiness. Effort changes how I experience achievement. After going through something difficult, I understand the relief on the other side differently.
 
 That has shaped me. It has also made the good parts of life feel much less ordinary.
 
