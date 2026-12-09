@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 
-export default function Contents({ articleRef, body }) {
+export default function Contents({ articleRef, body, mobileTarget }) {
   const [headings, setHeadings] = useState([])
   const [active, setActive] = useState('')
   const [open, setOpen] = useState(false)
@@ -99,14 +100,18 @@ export default function Contents({ articleRef, body }) {
           </div>
         </nav>
       </aside>
-      <details
-        className="post-contents-mobile"
-        open={open}
-        onToggle={(event) => setOpen(event.currentTarget.open)}
-      >
-        <summary>On this page</summary>
-        <nav aria-label="Article chapters">{items()}</nav>
-      </details>
+      {mobileTarget &&
+        createPortal(
+          <details
+            className="post-contents-mobile"
+            open={open}
+            onToggle={(event) => setOpen(event.currentTarget.open)}
+          >
+            <summary>On this page</summary>
+            <nav aria-label="Article chapters">{items()}</nav>
+          </details>,
+          mobileTarget
+        )}
     </>
   )
 }

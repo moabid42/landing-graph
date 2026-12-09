@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import config from '../site.config.js'
 import { IconFingerprint } from './icons.jsx'
 import Markdown from './markdown.jsx'
@@ -17,6 +17,7 @@ const updated = new Intl.DateTimeFormat('de-DE', {
 
 export default function Soul({ info }) {
   const articleRef = useRef(null)
+  const [mobileContentsTarget, setMobileContentsTarget] = useState(null)
   return (
     <div className="post-layout">
       <article className="readme post-article">
@@ -33,12 +34,17 @@ export default function Soul({ info }) {
               <span>{minutes} min read</span>
             </p>
           </div>
+          <div className="mobile-contents-slot" ref={setMobileContentsTarget} />
           <div className="soul-content post-body" ref={articleRef}>
             <Markdown src={text} />
           </div>
         </div>
       </article>
-      <Contents articleRef={articleRef} body={text} />
+      <Contents
+        articleRef={articleRef}
+        body={text}
+        mobileTarget={mobileContentsTarget}
+      />
     </div>
   )
 }

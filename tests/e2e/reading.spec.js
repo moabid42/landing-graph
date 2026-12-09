@@ -19,6 +19,13 @@ for (const width of [320, 390, 1440]) {
       width < 1100 ? '.post-contents-mobile' : '.post-contents'
     )
     await expect(contents).toBeVisible()
+    if (width < 1100) {
+      const heading = await page.locator('.post-heading').boundingBox()
+      const body = await page.locator('.soul-content').boundingBox()
+      const menu = await contents.boundingBox()
+      expect(menu.y).toBeGreaterThanOrEqual(heading.y + heading.height)
+      expect(menu.y + menu.height).toBeLessThanOrEqual(body.y)
+    }
     await expect(contents.locator('a')).toHaveCount(
       await page.locator('.soul-content h2[id], .soul-content h3[id]').count()
     )
@@ -220,6 +227,13 @@ for (const width of [320, 390, 768, 1024]) {
     const menu = page.locator('.post-contents-mobile')
     await expect(menu).toBeVisible()
     await expect(page.locator('.post-contents')).toBeHidden()
+    const articleHeading = await page.locator('.post-heading').boundingBox()
+    const articleBody = await page.locator('.post-body').boundingBox()
+    const menuBox = await menu.boundingBox()
+    expect(menuBox.y).toBeGreaterThanOrEqual(
+      articleHeading.y + articleHeading.height
+    )
+    expect(menuBox.y + menuBox.height).toBeLessThanOrEqual(articleBody.y)
     await menu.locator('summary').click()
     await menu
       .getByRole('link', { name: 'The Seven Questions', exact: true })

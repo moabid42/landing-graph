@@ -1,4 +1,5 @@
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { tagLabel } from './taxonomy.js'
 import { facetOptions, filterContent } from './archive.js'
 import { LANGUAGES, SEARCH_FACETS } from './searchQuery.js'
@@ -82,6 +83,97 @@ function SidebarGroup({ facet, items, filters, available }) {
   )
 }
 
+function FacetGroups({ items, filters, available }) {
+  return SEARCH_FACETS.map((facet) => (
+    <SidebarGroup
+      key={facet.param}
+      facet={facet}
+      items={items}
+      filters={filters}
+      available={available}
+    />
+  ))
+}
+
+function MobileFilterDialog({
+  id,
+  label,
+  filters,
+  items,
+  available,
+  matches,
+  onClose,
+}) {
+  const dialogRef = useRef(null)
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+    const previousFocus = document.activeElement
+    const previousOverflow = document.documentElement.style.overflow
+    document.documentElement.style.overflow = 'hidden'
+    dialog.showModal()
+    return () => {
+      dialog.close()
+      document.documentElement.style.overflow = previousOverflow
+      if (previousFocus?.isConnected)
+        previousFocus.focus({ preventScroll: true })
+    }
+  }, [])
+
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 800px)')
+    const closeOnDesktop = () => {
+      if (desktop.matches) onClose()
+    }
+    desktop.addEventListener('change', closeOnDesktop)
+    return () => desktop.removeEventListener('change', closeOnDesktop)
+  }, [onClose])
+
+  return createPortal(
+    <dialog
+      id={id}
+      ref={dialogRef}
+      className="archive-filter-dialog"
+      aria-label={`${label} filters`}
+      onCancel={(event) => {
+        event.preventDefault()
+        onClose()
+      }}
+      onPointerDown={(event) => {
+        if (event.target === event.currentTarget) onClose()
+      }}
+    >
+      <div className="archive-filter-dialog-head">
+        <strong>Filters</strong>
+        <button
+          type="button"
+          className="gh-btn"
+          onClick={onClose}
+          aria-label="Close filters"
+        >
+          ×
+        </button>
+      </div>
+      <div className="archive-filter-dialog-body">
+        <FacetGroups items={items} filters={filters} available={available} />
+      </div>
+      <div className="archive-filter-dialog-foot">
+        <button
+          type="button"
+          className="archive-filter-reset"
+          onClick={filters.clear}
+        >
+          Clear all
+        </button>
+        <button type="button" className="gh-btn primary" onClick={onClose}>
+          Show {matches} {matches === 1 ? 'result' : 'results'}
+        </button>
+      </div>
+    </dialog>,
+    document.body
+  )
+}
+
 export default function ArchiveControls({
   label,
   filters,
@@ -93,6 +185,7 @@ export default function ArchiveControls({
   children,
   defaultSort = 'Recommended',
   enabled = true,
+  facetsEnabled = true,
 }) {
   const id = useId()
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -101,7 +194,7 @@ export default function ArchiveControls({
   const hasFilters = Boolean(filters.query)
   if (!enabled) return children
   return (
-    <div className="archive-browser">
+    <div className={`archive-browser${facetsEnabled ? '' : ' no-facets'}`}>
       <div className="archive-query">
         <div className="archive-search-row">
           <label className="archive-search">
@@ -123,16 +216,19 @@ export default function ArchiveControls({
               autoComplete="off"
             />
           </label>
-          <button
-            className="gh-btn archive-mobile-toggle"
-            type="button"
-            aria-expanded={mobileOpen}
-            aria-controls={id}
-            onClick={() => setMobileOpen(!mobileOpen)}
-          >
-            Filters
-            {filters.qualifiers.length > 0 && ` (${filters.qualifiers.length})`}
-          </button>
+          {facetsEnabled && (
+            <button
+              className="gh-btn archive-mobile-toggle"
+              type="button"
+              aria-expanded={mobileOpen}
+              aria-controls={mobileOpen ? id : undefined}
+              onClick={() => setMobileOpen(true)}
+            >
+              Filters
+              {filters.qualifiers.length > 0 &&
+                ` (${filters.qualifiers.length})`}
+            </button>
+          )}
         </div>
         {filters.errors.length > 0 && (
           <p className="archive-search-error" role="alert">
@@ -162,28 +258,11 @@ export default function ArchiveControls({
           </div>
         )}
       </div>
-      <aside
-        id={id}
-        className={`archive-sidebar${mobileOpen ? ' is-open' : ''}`}
-        aria-label={`${label} filters`}
-      >
-        {SEARCH_FACETS.map((facet) => (
-          <SidebarGroup
-            key={facet.param}
-            facet={facet}
-            items={items}
-            filters={filters}
-            available={available}
-          />
-        ))}
-        <button
-          className="gh-btn archive-mobile-done"
-          type="button"
-          onClick={() => setMobileOpen(false)}
-        >
-          Show {matches} {matches === 1 ? 'result' : 'results'}
-        </button>
-      </aside>
+      {facetsEnabled && (
+        <aside className="archive-sidebar" aria-label={`${label} filters`}>
+          <FacetGroups items={items} filters={filters} available={available} />
+        </aside>
+      )}
       <div className="archive-results">
         <div className="archive-result-toolbar">
           <div>
@@ -213,6 +292,17 @@ export default function ArchiveControls({
         </div>
         {children}
       </div>
+      {facetsEnabled && mobileOpen && (
+        <MobileFilterDialog
+          id={id}
+          label={label}
+          filters={filters}
+          items={items}
+          available={available}
+          matches={matches}
+          onClose={() => setMobileOpen(false)}
+        />
+      )}
     </div>
   )
 }

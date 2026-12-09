@@ -14,6 +14,7 @@ export default function PostPage({ post }) {
   const Markdown = content?.Markdown
   const Contents = content?.Contents
   const [failed, setFailed] = useState(false)
+  const [mobileContentsTarget, setMobileContentsTarget] = useState(null)
   const articleRef = useRef(null)
   const related = relatedPosts(post, POSTS)
 
@@ -76,6 +77,10 @@ export default function PostPage({ post }) {
               </p>
               <ContentTags item={post} className="post-tags" />
             </div>
+            <div
+              className="mobile-contents-slot"
+              ref={setMobileContentsTarget}
+            />
             <div className="post-body" ref={articleRef}>
               <ErrorBoundary label="This post">
                 {failed ? (
@@ -92,7 +97,13 @@ export default function PostPage({ post }) {
             </div>
           </div>
         </article>
-        {Contents && <Contents articleRef={articleRef} body={body} />}
+        {Contents && (
+          <Contents
+            articleRef={articleRef}
+            body={body}
+            mobileTarget={mobileContentsTarget}
+          />
+        )}
       </div>
       {body !== null && (
         <div className="post-after">

@@ -252,6 +252,7 @@ export function Research({ full = false }) {
       </div>
       <ArchiveControls
         enabled={full && RESEARCH.length > 0}
+        facetsEnabled={RESEARCH.length > 5}
         label="research"
         filters={filters}
         items={RESEARCH}

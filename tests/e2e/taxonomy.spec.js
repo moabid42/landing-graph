@@ -107,7 +107,9 @@ test('quoted filters, exclusions and update-date ranges work together', async ({
 test('sidebars list domains, topics and languages and scroll with the page', async ({
   page,
 }) => {
-  for (const collection of collections) {
+  for (const collection of collections.filter(
+    ({ page }) => page !== 'research'
+  )) {
     await page.goto(url(pagePath(collection.page)))
     const sidebar = page.getByRole('complementary', {
       name: `${collection.label} filters`,
@@ -256,25 +258,41 @@ test('legacy topic links become visible search qualifiers', async ({
   expect(new URL(page.url()).searchParams.has('page')).toBe(false)
 })
 
-test('mobile filters expand, select a language and return to results without overflow', async ({
+test('mobile filters open in a dialog without moving results, then restore focus', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 844 })
-  for (const collection of collections) {
+  for (const collection of collections.filter(
+    ({ page }) => page !== 'research'
+  )) {
     await page.goto(url(pagePath(collection.page)))
-    const sidebar = page.getByRole('complementary', {
+    const filterButton = page.getByRole('button', { name: /^Filters/ })
+    const results = page.locator('.archive-result-toolbar')
+    await filterButton.scrollIntoViewIfNeeded()
+    const resultsY = await results.evaluate(
+      (element) => element.getBoundingClientRect().top + window.scrollY
+    )
+    await filterButton.click()
+    const dialog = page.getByRole('dialog', {
       name: `${collection.label} filters`,
     })
-    await expect(sidebar).toBeHidden()
-    await page.getByRole('button', { name: /^Filters/ }).click()
-    await expect(sidebar).toBeVisible()
-    await expect(sidebar.getByRole('heading')).toHaveText([
+    await expect(dialog).toBeVisible()
+    await expect(dialog.getByRole('heading')).toHaveText([
       'Domains',
       'Topics',
       'Languages',
     ])
-    await expect(sidebar).toHaveCSS('overflow-y', 'visible')
-    await sidebar
+    expect(
+      await results.evaluate(
+        (element) => element.getBoundingClientRect().top + window.scrollY
+      )
+    ).toBe(resultsY)
+    await expect(page.locator('html')).toHaveCSS('overflow', 'hidden')
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze()
+    expect(violations).toEqual([])
+    await dialog
       .getByRole('button', {
         name:
           collection.page === 'work'
@@ -282,9 +300,16 @@ test('mobile filters expand, select a language and return to results without ove
             : /^Language: C \d+$/,
       })
       .click()
-    await page.getByRole('button', { name: /^Show \d+ results?$/ }).click()
-    await expect(sidebar).toBeHidden()
+    await dialog.getByRole('button', { name: /^Show \d+ results?$/ }).click()
+    await expect(dialog).toHaveCount(0)
+    await expect(filterButton).toBeFocused()
+    await expect(page.locator('html')).not.toHaveCSS('overflow', 'hidden')
+    await expect(page.locator('.archive-active-filters button')).toHaveCount(1)
     await expect(page.locator(collection.rows)).not.toHaveCount(0)
+    await filterButton.click()
+    await page.keyboard.press('Escape')
+    await expect(dialog).toHaveCount(0)
+    await expect(filterButton).toBeFocused()
     await expect
       .poll(() =>
         page.evaluate(
