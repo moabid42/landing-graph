@@ -54,11 +54,36 @@ function ContributionGrid({ rows, label }) {
       const nearestRow = Math.max(0, Math.min(row, height - 1))
       const nearestColumn = Math.max(0, Math.min(column, width - 1))
       const level = Number(rows[nearestRow][nearestColumn])
+      // Stagger a few green tiles independently without changing the shape or
+      // producing a different first frame on every render.
+      const seed =
+        (Math.imul(row + 3, 73856093) ^ Math.imul(column + 3, 19349663)) >>> 0
+      const animated =
+        row >= 0 &&
+        row < height &&
+        column >= 0 &&
+        column < width &&
+        level >= 3 &&
+        seed % 1 === 0
+      const shiftedLevel =
+        level <= 5
+          ? Math.min(9, level + 2 + (seed % 2))
+          : Math.max(3, level - 2 - (seed % 2))
 
       tiles.push(
         <rect
           key={`${row}-${column}`}
-          className={`codeprint-cell level-${level}`}
+          className={`codeprint-cell level-${level}${animated ? ' is-animated' : ''}`}
+          style={
+            animated
+              ? {
+                  '--cp-base': `var(--cp-${level})`,
+                  '--cp-shift': `var(--cp-${shiftedLevel})`,
+                  '--cp-duration': `${5 + (seed % 57) / 10}s`,
+                  '--cp-delay': `${-((seed >>> 8) % 101) / 10}s`,
+                }
+              : undefined
+          }
           x={(column + edgeLayers) * 12 + 0.75}
           y={(row + edgeLayers) * 12 + 0.75}
           width="10.5"

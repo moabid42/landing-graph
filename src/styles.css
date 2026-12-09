@@ -300,6 +300,15 @@ section {
 .codeprint-cell.level-7 { fill: var(--cp-7); }
 .codeprint-cell.level-8 { fill: var(--cp-8); }
 .codeprint-cell.level-9 { fill: var(--cp-9); }
+@media (prefers-reduced-motion: no-preference) {
+  .codeprint-cell.is-animated {
+    animation: codeprint-shift var(--cp-duration) ease-in-out var(--cp-delay) infinite;
+  }
+}
+@keyframes codeprint-shift {
+  0%, 58%, 100% { fill: var(--cp-base); }
+  73%, 82% { fill: var(--cp-shift); }
+}
 html[data-theme='light'] .hero-visual {
   --cp-0: #ebedf0;
   --cp-1: #d0d7de;
