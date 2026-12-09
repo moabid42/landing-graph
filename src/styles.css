@@ -443,7 +443,12 @@ html[data-theme='light'] .hero-visual {
 .archive-active-filters { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
 .archive-active-filters button { display: inline-flex; gap: 8px; align-items: center; border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; color: var(--fg); background: var(--bg-subtle); font: 11px var(--sans); cursor: pointer; overflow-wrap: anywhere; }
 .archive-active-filters button:hover { border-color: var(--link); }
-.archive-sidebar { grid-area: filters; position: sticky; top: calc(var(--header-height, 96px) + 20px); border-right: 1px solid var(--border); padding-right: 18px; }
+.archive-sidebar {
+  grid-area: filters; position: sticky; top: calc(var(--header-height, 96px) + 20px);
+  max-height: calc(100dvh - var(--header-height, 96px) - 36px);
+  overflow-y: auto; overscroll-behavior-y: auto;
+  border-right: 1px solid var(--border); padding-right: 18px;
+}
 .archive-filter-group { padding: 0 0 20px; margin-bottom: 20px; border-bottom: 1px solid var(--border-muted); }
 .archive-filter-group:last-of-type { border-bottom: 0; margin-bottom: 0; }
 .archive-filter-group h3 { font-size: 13px; color: var(--muted); margin: 0 0 10px 8px; font-weight: 600; }

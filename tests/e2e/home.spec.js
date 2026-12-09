@@ -170,6 +170,36 @@ test.describe('the README page', () => {
     }
   })
 
+  test('shows LinkedIn in the landing contact section', async ({ page }) => {
+    const linkedIn = links.find(({ name }) => name === 'linkedin')?.url
+    if (!linkedIn) return
+    const contact = page.locator('#contact')
+    await expect(
+      contact.locator(`.remotes a[href="${linkedIn}"]`)
+    ).toBeVisible()
+    await expect(
+      contact
+        .locator('.contact-actions')
+        .getByRole('link', { name: 'LinkedIn' })
+    ).toHaveAttribute('href', linkedIn)
+    await expect(
+      page.locator('.hero-cta').getByRole('link', { name: 'LinkedIn' })
+    ).toHaveCount(0)
+    await page.setViewportSize({ width: 320, height: 844 })
+    await expect(
+      contact
+        .locator('.contact-actions')
+        .getByRole('link', { name: 'LinkedIn' })
+    ).toBeVisible()
+    expect(
+      await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth
+      )
+    ).toBeLessThanOrEqual(0)
+  })
+
   test('opens external remotes in a new tab, but not mailto', async ({
     page,
   }) => {

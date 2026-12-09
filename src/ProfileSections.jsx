@@ -6,6 +6,7 @@ import {
   IconTag,
   IconBook,
   IconMail,
+  IconLinkedIn,
   IconMedium,
   IconResearchGate,
   IconInstagram,
@@ -41,11 +42,12 @@ const remoteNotes = {
   github: 'Public projects and source code.',
   linkedin: 'Professional background and updates.',
   medium: 'Articles and technical writing.',
-  researchgate: 'Publications and full texts.',
-  instagram: 'Photos and updates.',
-  substack: 'Newsletter and essays.',
+  researchgate: 'Research papers and theses',
+  instagram: 'Reels and updates.',
+  substack: 'Day 2 day life experiments.',
 }
 const contactProfiles = {
+  linkedin: { label: 'LinkedIn', Icon: IconLinkedIn },
   medium: { label: 'Medium', Icon: IconMedium },
   researchgate: { label: 'ResearchGate', Icon: IconResearchGate },
   instagram: { label: 'Instagram', Icon: IconInstagram },
@@ -366,7 +368,9 @@ export function Contact({ full = false }) {
           <tbody>
             {(full
               ? links
-              : links.filter((l) => ['origin', 'github'].includes(l.name))
+              : links.filter((l) =>
+                  ['origin', 'github', 'linkedin'].includes(l.name)
+                )
             ).map((l) => (
               <tr key={l.name}>
                 <td>{l.name}</td>

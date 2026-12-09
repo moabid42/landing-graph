@@ -104,9 +104,7 @@ test('quoted filters, exclusions and update-date ranges work together', async ({
   await expect(page.locator('.project-list > li')).toHaveCount(0)
 })
 
-test('sidebars list domains, topics and languages and scroll with the page', async ({
-  page,
-}) => {
+test('sidebars list domains, topics and languages', async ({ page }) => {
   for (const collection of collections.filter(
     ({ page }) => page !== 'research'
   )) {
@@ -120,16 +118,34 @@ test('sidebars list domains, topics and languages and scroll with the page', asy
       'Languages',
     ])
     await expect(sidebar).toHaveCSS('position', 'sticky')
-    await sidebar.scrollIntoViewIfNeeded()
-    const scrollBefore = await page.evaluate(() => window.scrollY)
-    await sidebar.hover({ position: { x: 50, y: 100 } })
-    await page.mouse.wheel(0, 200)
-    await expect
-      .poll(() => page.evaluate(() => window.scrollY))
-      .toBeGreaterThan(scrollBefore)
-    expect(await sidebar.evaluate((element) => element.scrollTop)).toBe(0)
-    await expect(sidebar).toHaveCSS('overflow-y', 'visible')
+    await expect(sidebar).toHaveCSS('overflow-y', 'auto')
   }
+})
+
+test('project filters fit the viewport and scroll without trapping the page', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 700 })
+  await page.goto(url(pagePath('work')))
+  const sidebar = page.getByRole('complementary', { name: 'projects filters' })
+  await sidebar.scrollIntoViewIfNeeded()
+  const bounds = await sidebar.boundingBox()
+  expect(bounds.y + bounds.height).toBeLessThanOrEqual(700)
+  const pageBefore = await page.evaluate(() => window.scrollY)
+  await sidebar.hover({ position: { x: 50, y: 100 } })
+  await page.mouse.wheel(0, 250)
+  await expect
+    .poll(() => sidebar.evaluate((element) => element.scrollTop))
+    .toBeGreaterThan(0)
+  expect(await page.evaluate(() => window.scrollY)).toBe(pageBefore)
+
+  await sidebar.evaluate((element) => {
+    element.scrollTop = element.scrollHeight
+  })
+  await page.mouse.wheel(0, 250)
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY))
+    .toBeGreaterThan(pageBefore)
 })
 
 test('recently updated sorting uses real dates and persists in the URL', async ({
