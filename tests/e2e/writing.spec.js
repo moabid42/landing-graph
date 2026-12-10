@@ -243,12 +243,16 @@ test.describe('the writing section', () => {
       await expect.poll(() => postPageRequested).toBe(true)
       await expect.poll(() => requested).toBe(true)
       await expect(page.locator('.post-heading h1')).toBeVisible()
-      await expect(page.locator('.post-status.loading')).toBeVisible()
+      await expect(
+        page.getByRole('status', { name: 'Loading article' })
+      ).toBeVisible()
     } finally {
       release()
     }
 
-    await expect(page.locator('.post-status')).toHaveCount(0)
+    await expect(
+      page.getByRole('status', { name: 'Loading article' })
+    ).toHaveCount(0)
     const headings = page.locator('.post-body h2[id], .post-body h3[id]')
     await expect(headings).not.toHaveCount(0)
     await expect(page.locator('.post-contents a')).toHaveCount(
@@ -256,13 +260,8 @@ test.describe('the writing section', () => {
     )
   })
 
-  // A post page is short until its body chunk lands: title, date, topics,
-  // then the footer. If it is shorter than the window at that point, the
-  // arriving body pushes the footer down — and on Linux and Windows it also
-  // brings the scrollbar in, which takes real width and shifts every element
-  // on screen at once. CI measured 0.83 CLS for that; macOS, whose scrollbars
-  // float above the content, measured 0.065 and never showed it. So assert
-  // the page already fills the window while the body is still in flight.
+  // The article skeleton must fill the window while the body chunk loads,
+  // preventing a late scrollbar from shifting the page's content.
   test('a post fills the window before its body arrives', async ({ page }) => {
     const slug = slugOf(
       await page.locator(POST_LINK).first().getAttribute('href')
@@ -277,7 +276,9 @@ test.describe('the writing section', () => {
     })
 
     await page.locator(POST_LINK).first().click()
-    await expect(page.locator('.post-status.loading')).toBeVisible()
+    await expect(
+      page.getByRole('status', { name: 'Loading article' })
+    ).toBeVisible()
 
     const { scrollHeight, viewport } = await page.evaluate(() => ({
       scrollHeight: document.documentElement.scrollHeight,
@@ -285,11 +286,13 @@ test.describe('the writing section', () => {
     }))
     expect(
       scrollHeight,
-      'the page must not grow once the body lands'
+      'the loading skeleton must fill the viewport'
     ).toBeGreaterThan(viewport)
 
     release()
-    await expect(page.locator('.post-status')).toHaveCount(0)
+    await expect(
+      page.getByRole('status', { name: 'Loading article' })
+    ).toHaveCount(0)
   })
 
   // The site routed on '#/blog/<slug>' before it routed on paths, and those
