@@ -48,7 +48,7 @@ matter — the graph sorts by date and assigns branch lanes automatically.
 - link: https://www.haufegroup.com/en
 
 - description:
-  - Designed MalS3Scan, a serverless AWS malware-detection pipeline processing ~10k files/day across thousands of buckets, batch-dispatching to parallel Lambda scanners against a centralized YARA rule DB, with automated alerting for incident response.
+  - Built MalS3Scan, a serverless AWS malware-detection pipeline processing ~10k files/day across thousands of buckets, against a centralized YARA rule DB, with automated alerting for incident response.
   - Discovered critical vulnerabilities in Haufe X360, a cloud ERP platform supporting mid-market operations across the DACH region (a €232M/year product line serving 600,000+ B2B customers).
 
 ## System Engineer, POS systems
@@ -60,7 +60,9 @@ matter — the graph sorts by date and assigns branch lanes automatically.
 - time: full-time
 - link: https://schwarz-digits.de/en
 
-- description: Owned security and OS hardening for 150,000+ point-of-sale systems on Rocky Linux and Windows across 35 countries, achieving a 99% rollout success rate over 2 years.
+- description:
+  - Owned integration and security for 150,000+ point-of-sale systems on Rocky Linux and Windows across 35 countries, with €100B+ in annual transactions achieving a 99% rollout success rate over 2 years.
+  - Built an infrastructure troubleshooting pipeline that reduced incident diagnosis from weeks to hours. 
 
 ## Software Security Engineering tutor & speaker
 - org: 42 Heilbronn & Arkadia
@@ -70,7 +72,9 @@ matter — the graph sorts by date and assigns branch lanes automatically.
 - time: part-time
 - link: https://www.42heilbronn.de/en/
 
-- description: Taught live classes in C, data structures, reverse engineering, and binary exploitation to more than 1,000 students (on-site and on YouTube). Hosted Cybersecurity Day for 100+ people on-site.
+- description:
+  - Taught live classes in C, data structures, reverse engineering, and binary exploitation to more than 1,000 students (on-site and on YouTube).
+  - Organized and hosted Cybersecurity Day at OpenSpace Heilbronn for 100+ on-site participants.
 
 ## Offensive Security Engineer
 - highlight: true
@@ -82,10 +86,10 @@ matter — the graph sorts by date and assigns branch lanes automatically.
 - link: https://schwarz-digits.de/en
 
 - description:
-  - Engineered an internal developer platform (IDP) to provision and run hardened, secure-by-default infrastructure across STACKIT and GCP, integrating security-as-a-service tooling (e.g., C2, phishing, and malware sandboxes) to eliminate OPSEC and compliance bottlenecks for security teams.
-  - Owned and designed a GCP IAM red-teaming harness with a deterministic propose-then-verify architecture.
-  - Conducted security reviews and code assessments across STACKIT’s global cloud infrastructure and applications serving millions of users.
-  - Engineered EDR evasion techniques by reverse-engineering Windows APIs and building custom payload delivery tooling in C and assembly.
+  - Built a multi-cloud internal developer platform (STACKIT, GCP) providing secure-by-default infrastructure and on-demand security tooling (C2, phishing, malware sandboxes), removing OPSEC and compliance bottlenecks for security teams.
+  - Built a GCP IAM red-teaming harness that identifies misconfigurations in minutes instead of days, using a deterministic propose-then-verify architecture.
+  - Conducted offensive security assessments across STACKIT core services, CLI tools, and platform agents, uncovering and reporting multiple high-impact vulnerabilities prior to wider deployment.
+  - Developed EDR evasion and payload-delivery tooling in C and assembly through Windows telemetry research; built custom implants and server tooling for Windows, Linux and macOS.
 
 ## Software Security Engineer
 - highlight: true
@@ -99,3 +103,4 @@ matter — the graph sorts by date and assigns branch lanes automatically.
 - description:
   - Designed a secure high-load AI inference system in Rust and Python.
   - Led the execution and delivery of the company's TISAX certification in less than 350 hours.
+  - Identified and remediated 10+ vulnerabilities ranging from low to critical severity.
