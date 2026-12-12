@@ -112,10 +112,16 @@ test.describe('accessibility', () => {
     page,
   }) => {
     await page.goto(url())
+    const skip = page.getByRole('link', {
+      name: 'Skip to content',
+      exact: true,
+    })
+    // React replaces the boot skeleton asynchronously. Keyboard events do
+    // not auto-wait for the app, so wait for the link before the first Tab.
+    await expect(skip).toBeAttached()
     await page.keyboard.press('Tab')
 
-    const skip = page.locator(':focus')
-    await expect(skip).toHaveClass(/skip-link/)
+    await expect(skip).toBeFocused()
     await expect(skip).toBeVisible()
 
     await page.keyboard.press('Enter')

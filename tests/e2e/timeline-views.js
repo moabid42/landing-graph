@@ -1,26 +1,36 @@
 import { expect } from '@playwright/test'
+import { readFileSync } from 'node:fs'
+import { parseBlocks, slug } from '../../src/contentParsing.js'
+
+const workDescriptions = parseBlocks(
+  readFileSync(
+    new URL('../../content/timeline/work.md', import.meta.url),
+    'utf8'
+  )
+)
 
 export async function checkTimelineDescriptions(page, entries) {
-  const lists = page.locator(
-    `${entries}[data-id="work-offensive-security-engineer"] ul.txt`
-  )
-  await expect(lists).toHaveCount(1)
-  await expect(lists.locator('li')).toHaveCount(4)
-  await expect(lists.locator('li').nth(1)).toContainText(
-    'Owned and designed a GCP IAM red-teaming harness'
-  )
-  await expect(lists).toHaveCSS('list-style-type', 'disc')
+  // Compare rendered paragraphs and bullets with the authored content so
+  // editing an achievement or adding a bullet does not stale the assertions.
+  for (const { title, fields, bodyBlocks } of workDescriptions) {
+    const id = fields.id || slug(`work-${title}`)
+    const descriptions = page.locator(`${entries}[data-id="${id}"] .txt`)
+    await expect(descriptions).toHaveCount(bodyBlocks.length)
+    for (const [i, block] of bodyBlocks.entries()) {
+      const description = descriptions.nth(i)
+      if (block.type === 'list') {
+        await expect(description).toHaveJSProperty('tagName', 'UL')
+        await expect(description.locator('li')).toHaveText(block.items)
+        await expect(description).toHaveCSS('list-style-type', 'disc')
+      } else {
+        await expect(description).toHaveJSProperty('tagName', 'P')
+        await expect(description).toHaveText(block.text)
+      }
+    }
+  }
   await expect(page.locator('#timeline-graph')).not.toContainText(
     'description:'
   )
-  await expect(
-    page.locator(
-      `${entries}[data-id="work-software-security-engineer"] ul.txt li`
-    )
-  ).toHaveCount(2)
-  await expect(
-    page.locator(`${entries}[data-id="work-private-tutor-freelance"] p.txt`)
-  ).toContainText('Tutored 10+ students')
 }
 
 export async function checkTimelineEnd(page, head, fill) {
