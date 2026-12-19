@@ -24,7 +24,7 @@ export const PAGES = {
     title: 'Research',
     file: 'research.md',
     description:
-      'Papers on how systems fail and how to reason about their security, covering attack planning, anti-debugging and cryptographic randomness.',
+      'Papers on how systems fail and how to reason about their security, covering detection engineering, attack planning, anti-debugging and cryptographic randomness.',
   },
   soul: {
     title: config.soul.title,

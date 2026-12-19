@@ -17,6 +17,13 @@ Only entries with pinned: true appear on the README, in the same order.
   What it found, in a sentence or two, rather than the abstract.
 -->
 
+## Detection Engineering Is a Solved Problem
+- domains: cloud-security
+- topics: detection-engineering, formal-methods
+- link: https://www.researchgate.net/publication/419592536_Detection_Engineering_Is_a_Solved_Problem
+
+A passing test proves only that one execution triggers an alert, not that every feasible variation does. This paper reduces coverage to a satisfiability problem, uses symbolic search to find executions that evade all rules, and describes uncovered regions under suitable constraints; its guarantees depend on accurate models of logging and rule behavior.
+
 ## Recon as a First-Class Planning Action under Partial Observability
 - domains: offensive-security
 - topics: attack-planning, partial-observability, reconnaissance
